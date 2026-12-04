@@ -45,12 +45,13 @@ O projeto faz uso de coleções de dados para armazenar e manipular informaçõe
 
 A base local de tablaturas e contratos fica em `src/main/resources/tabs-kb/`:
 
-* `pdf/Licks_Penta_Am_Rock.pdf`: fonte original dos três licks da pentatônica m7. PDFs adicionados recentemente ficam fora do Git (`.gitignore`); o que é versionado são os dados derivados.
-* `json/licks-penta-am-m7-fonte.json`: dados posicionais extraídos do PDF (glifos, palavras e linhas da tablatura), usados como evidência nas auditorias musicais.
-* `json/licks-penta-am-m7.json`: espelho legível do catálogo Java, gerado a partir dos DTOs públicos. Contém `id`, `padraoOpcao`, `modo`, `titulo`, `alphaTex`, `tablatura`, `referencia` e os compassos com `unidades`, `bendFull`, `vibrato` e `pullOff`.
-* `json/convencoes-licks.json`: contrato aplicado a todo lick novo (título, grupo por escala, velocidade e referência).
+* `pdf/`: material de referência (PDF, TXT e imagem) usado para derivar os licks. Os arquivos de referência não entram neste commit; o que é versionado são os dados derivados em `json/`.
+* `json/licks-penta-am-m7-fonte.json`: dados posicionais extraídos da fonte original (glifos, palavras e linhas da tablatura), usados como evidência nas auditorias musicais.
+* `json/licks-penta-am-m7.json`: espelho legível dos licks das escalas, gerado a partir dos DTOs públicos. Contém `id`, `padraoOpcao`, `modo`, `titulo`, `alphaTex`, `tablatura`, `referencia` e os compassos com `unidades`, `tuplet`, `ponto`, `parens`, `bendPontos` e os sinalizadores `bendFull`, `vibrato`, `pullOff`, `hammerOn`, `slide`, `tie` e `tieDestino`.
+* `json/licks-zakk-wylde.json`: espelho separado do grupo Zakk Wylde, com a mesma estrutura.
+* `json/convencoes-licks.json`: contrato aplicado a todo lick novo (título, grupo por escala, velocidade, referência e notas cromáticas documentadas).
 
-`GeradorDeLicks` centraliza quatro licks prontos, selecionáveis pelo próprio dropdown **Padrão**:
+`GeradorDeLicks` centraliza sete licks prontos, selecionáveis pelo próprio dropdown **Padrão**:
 
 | Valor | ID legado | Escala | Título | Conteúdo |
 | --- | --- | --- | --- | --- |
@@ -58,17 +59,21 @@ A base local de tablaturas e contratos fica em `src/main/resources/tabs-kb/`:
 | `43` | `penta-m7-bluesy` | Pentatônica m7 (modo 3) | Lick 1 | quatro grupos de tercina `G7` (bend full) -> `B5` -> `e5`; final `B8` com bend full |
 | `44` | `penta-m7-zw` | Pentatônica m7 (modo 3) | Lick 2 | dois compassos de tercinas e `D7` (Lá na 4ª corda) sustentado |
 | `45` | `penta-m7-03` | Pentatônica m7 (modo 3) | Lick 3 | bend full na primeira nota `G7`, pull-offs `B8->B5` e `G8->G7->G5`, passagem cromática `G8` documentada, acorde `B5+G5` e final `D7` |
+| `46` | `zakk-wylde-1` | Zakk Wylde (modo 14) | Lick 1 | três sistemas/compassos: bends em `B15` e `G14`, cadeia `e12h15h12` em tercina de semicolcheias, segundo sistema em 12 colcheias de tercina e final `G14->G12` em `quarter/eighth/eighth/half` |
+| `47` | `zakk-wylde-2` | Zakk Wylde (modo 14) | Lick 2 | 16 semicolcheias + sequência descendente com slide final `e7->e9` |
+| `48` | `zakk-wylde-3` | Zakk Wylde (modo 14) | Lick 3 | `e17` com bend release `{ b (0 4 4 0) }`, ligado e em quarto pontuado (6), pull para `e15`, `B17` na segunda corda com vibrato; segundo compasso com 9 tercinas, slide `G14->G12` e `D14` final ligada com vibrato |
 
-Os IDs legados continuam aceitos pelo parâmetro `lick` de URLs antigas; o valor de `padrao` tem prioridade. No template, cada escala mostra somente o seu grupo: os licks da pentatônica ficam abaixo dos shapes da pentatônica e o lick da menor harmônica fica abaixo dos shapes da menor harmônica.
+Os IDs legados continuam aceitos pelo parâmetro `lick` de URLs antigas; o valor de `padrao` tem prioridade. No template, cada escala mostra somente o seu grupo: os licks da pentatônica ficam abaixo dos shapes da pentatônica, o lick da menor harmônica abaixo dos shapes da menor harmônica e os três licks de Zakk Wylde em um optgroup exclusivo do modo 14. As passagens cromáticas do grupo Zakk Wylde estão registradas em `convencoes-licks.json`.
 
 #### 5. Sintaxe musical e regras permanentes dos licks
 
-* Durações em semicolcheias: `16`, `4`, `2` e `1` unidades viram `:1`, `:4`, `:8` e `:16` no AlphaTex. Cada compasso é validado com soma exata de 16 unidades em 4/4, sem pausas implícitas.
-* Efeitos: `{b (0 4)}` é bend full (dois semitons), `{h}` inicia a ligadura — o AlphaTab decide entre hammer-on e pull-off pela casa da nota seguinte na mesma corda — e `{v}` é vibrato. Tercinas usam `:8 { tu 3 }` e sextinas `:16 { tu 6 }`.
-* Título na tablatura ASCII e no `\title` do AlphaTex é sempre `Lick N`, sequencial dentro da escala; escala e estilo são identificados pelo dropdown.
+* Durações em semicolcheias: `16`, `4`, `2` e `1` unidades viram `:1`, `:4`, `:8` e `:16` no AlphaTex; 6 unidades são um quarto pontuado, emitido como `:4 { d }`. Cada compasso é validado com soma exata de 16 unidades em 4/4, sem pausas implícitas.
+* Efeitos: `{ b (0 4) }` é bend full (dois semitons) e `{ b (0 4 4 0) }` é bend com release (sobe, sustenta e volta); `{ h }` é hammer-on/pull-off — o AlphaTab decide pela casa da nota seguinte na mesma corda —, `{ sl }` é slide e `{ v }` é vibrato. A origem da ligadura é `L` no ASCII; no alphaTex o **destino** é marcado com `{ t }` (a origem é inferida pela nota anterior na mesma corda). O prefixo `-` é proibido porque vira casa negativa. Todas as propriedades da mesma nota vão num único bloco (`{ t h }`, `{ t v }`); blocos seguidos como `{t}{h}` falham com AT205 no AlphaTab 1.8.4. Tercinas usam `:8 { tu 3 }` (colcheias) ou `:16 { tu 3 }` (semicolcheias), locais ou globais; sextinas usam `:16 { tu 6 }`.
+* Grupo Zakk Wylde: modo `14`, padrões `46`–`48`, três licks com numeração própria. O espelho `licks-zakk-wylde.json` é separado. A tônica musical do grupo é E; as passagens fora da pentatônica de Am estão documentadas em `convencoes-licks.json`.
+* Título na tablatura ASCII e no `\title` do AlphaTex é sempre `Lick N`, sequencial dentro do grupo (escala ou Zakk Wylde); escala e estilo são identificados pelo dropdown.
 * Velocidade: nenhuma marcação de BPM/tempo nas tabs ou na referência (`{tempo N}` e `♩ = N` são proibidos). A velocidade é controlada somente pelo player (`#playerTempo`).
 * Referência textual: só é preenchida quando há dica de estilo ou execução (ex.: `frase bluesy estilo Zakk`, `lick estilo Dime`). Nunca registra proveniência (fonte, arquivo, faixa, compassos, página ou PDF); sem dica, fica vazia e o rótulo some na tela.
 
 #### 6. Validação automatizada
 
-`LicksAuditoriaTest` confere compassos fechando 4/4, notas pertencentes à escala (com a exceção cromática documentada), efeitos, durações reais do AlphaTex e ausência de BPM/proveniência. `LicksJsonTest` garante que o JSON é espelho fiel do catálogo e do contrato. `EscalatorControllerTest` cobre seleção por `padrao`/`lick`, modo efetivo, rótulo da tônica e referências. O fluxo termina com `mvn -q test`, `git -c core.whitespace=cr-at-eol diff --check`, auditoria musical e revisão de código.
+`LicksAuditoriaTest` confere compassos fechando 4/4, notas pertencentes à escala (com as exceções cromáticas documentadas), efeitos (incluindo bend release e ligaduras), durações reais do AlphaTex, bloco único de propriedades por nota e ausência de BPM/proveniência. `LicksJsonTest` garante que os dois JSONs são espelho fiel do catálogo e do contrato. `EscalatorControllerTest` cobre seleção por `padrao`/`lick`, modo efetivo, rótulo da tônica e referências. O fluxo termina com `mvn -q test`, `git -c core.whitespace=cr-at-eol diff --check`, auditoria musical e revisão de código.

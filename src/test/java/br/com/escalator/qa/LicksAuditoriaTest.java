@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -45,11 +46,19 @@ class LicksAuditoriaTest {
     void cadaLickFicaNoGrupoDaSuaEscala() {
         assertEquals(1, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_MENOR_HARMONICA).size());
         assertEquals(3, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_PENTA_M7).size());
+        assertEquals(3, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_ZAKK_WYLDE).size());
         assertEquals(GeradorDeLicks.MODO_MENOR_HARMONICA,
                 GeradorDeLicks.buscar(GeradorDeLicks.LICK_FRIGIO_DOMINANTE).modo());
         for (String id : List.of(GeradorDeLicks.LICK_PENTA_BLUESY,
                 GeradorDeLicks.LICK_PENTA_ZW, GeradorDeLicks.LICK_PENTA_03)) {
             assertEquals(GeradorDeLicks.MODO_PENTA_M7, GeradorDeLicks.buscar(id).modo());
+        }
+        for (String id : List.of(GeradorDeLicks.LICK_ZW_1, GeradorDeLicks.LICK_ZW_2,
+                GeradorDeLicks.LICK_ZW_3)) {
+            assertEquals(GeradorDeLicks.MODO_ZAKK_WYLDE, GeradorDeLicks.buscar(id).modo());
+            assertEquals("", GeradorDeLicks.buscar(id).referencia());
+            assertTrue(GeradorDeLicks.buscar(id).notasFormatadas().startsWith("[E,"),
+                    id + " deve exibir a tonica E no braco");
         }
     }
 
@@ -80,6 +89,136 @@ class LicksAuditoriaTest {
     }
 
     @Test
+    void notasDoGrupoZakkWyldeRespeitamAsExcecoesDocumentadas() {
+        Map<String, Set<String>> excecoes = Map.of(
+                GeradorDeLicks.LICK_ZW_1, Set.of("2:12", "3:15"),
+                GeradorDeLicks.LICK_ZW_2, Set.of("2:12", "4:9"),
+                GeradorDeLicks.LICK_ZW_3, Set.of("1:14"));
+
+        for (Map.Entry<String, Set<String>> entry : excecoes.entrySet()) {
+            String id = entry.getKey();
+            int notas = 0;
+            for (GeradorDeLicks.CompassoDados compasso : GeradorDeLicks.compassosDe(id)) {
+                for (GeradorDeLicks.GolpeDados golpe : compasso.golpes()) {
+                    for (GeradorDeLicks.NotaDados nota : golpe.notas()) {
+                        int classe = (CORDAS_ABERTAS[nota.corda() - 1] + nota.traste()) % 12;
+                        boolean documentada = entry.getValue()
+                                .contains(nota.corda() + ":" + nota.traste());
+                        assertTrue(PENTA_AM.contains(classe) || documentada,
+                                () -> id + " tem nota fora da pentatonica sem excecao: corda "
+                                        + nota.corda() + " casa " + nota.traste());
+                        notas++;
+                    }
+                }
+            }
+            assertTrue(notas > 0, id);
+        }
+    }
+
+    @Test
+    void efeitosDoGrupoZakkWyldeSaoOsDoAscii() {
+        GeradorDeLicks.Lick zw1 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_ZW_1);
+        assertEquals(3, GeradorDeLicks.compassosDe(zw1.id()).size());
+        assertEquals(4, contar(zw1.alphaTex(), "{ b (0 4) }"),
+                "dois bends em B(15) e um bend em G(14)");
+        assertEquals(4, contar(zw1.alphaTex(), "{ h }"));
+        assertTrue(zw1.alphaTex().contains("15.2{ b (0 4) }"));
+        assertTrue(zw1.alphaTex().contains("12.1 15.1"));
+        assertTrue(zw1.alphaTex().contains(
+                        ":16 { tu 3 } 12.1{ h } 15.1{ h } 12.1 :8 15.2 12.1 15.2{ b (0 4) }"),
+                "as figuras do sistema 1: colcheias e tercina de semicolcheias em 12h15h12");
+        assertTrue(zw1.alphaTex().contains(
+                        ":8 { tu 3 } 12.1 15.2{ h } 12.2 14.3{ b (0 4) }"),
+                "o sistema 2 inteiro é tocado em colcheias de tercina");
+        assertTrue(zw1.alphaTex().contains(":4 14.3{ b (0 4) } :8 12.3 14.4 :2 12.3"),
+                "o sistema 3 abre com bend em G(14) em semínima e fecha em eighth, eighth e half");
+        List<GeradorDeLicks.CompassoDados> compassosZw1 = GeradorDeLicks.compassosDe(zw1.id());
+        assertEquals(9, compassosZw1.get(0).golpes().size());
+        assertEquals("3", compassosZw1.get(0).golpes().get(3).tuplet());
+        assertEquals(2.0 / 3.0, compassosZw1.get(0).golpes().get(3).unidades(), 0.001);
+        assertEquals(2.0, compassosZw1.get(0).golpes().get(8).unidades(), 0.001);
+        assertEquals(12, compassosZw1.get(1).golpes().size());
+        assertEquals("3", compassosZw1.get(1).tuplet());
+        for (GeradorDeLicks.GolpeDados golpe : compassosZw1.get(1).golpes()) {
+            assertEquals(4.0 / 3.0, golpe.unidades(), 0.001);
+        }
+        assertEquals(List.of(4.0, 2.0, 2.0, 8.0), compassosZw1.get(2).golpes().stream()
+                .map(GeradorDeLicks.GolpeDados::unidades).toList());
+
+        GeradorDeLicks.Lick zw2 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_ZW_2);
+        List<GeradorDeLicks.CompassoDados> compassosZw2 = GeradorDeLicks.compassosDe(zw2.id());
+        assertEquals(2, compassosZw2.size());
+        assertEquals(16, compassosZw2.get(0).golpes().size());
+        assertEquals(14, compassosZw2.get(1).golpes().size());
+        assertEquals(1, contar(zw2.alphaTex(), "{ sl }"));
+        assertTrue(zw2.alphaTex().contains("7.3{ sl } 9.3"));
+        assertTrue(zw2.alphaTex().contains("7.4 5.4 7.5 5.5 :8 7.3{ sl } 9.3"),
+                "o final do segundo compasso desce por D e A, não por B");
+
+        GeradorDeLicks.Lick zw3 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_ZW_3);
+        List<GeradorDeLicks.CompassoDados> compassosZw3 = GeradorDeLicks.compassosDe(zw3.id());
+        assertEquals(2, compassosZw3.size());
+        assertEquals(3, contar(zw3.alphaTex(), "{ h }"));
+        assertEquals(1, contar(zw3.alphaTex(), "{ t h }"),
+                "o destino da ligadura divide o bloco de propriedades com o pull-off");
+        assertEquals(1, contar(zw3.alphaTex(), "{ sl }"));
+        assertEquals(1, contar(zw3.alphaTex(), "{ t v }"),
+                "a última D(14) soma o tempo da anterior e leva vibrato");
+        assertEquals(1, contar(zw3.alphaTex(), "{ v }"),
+                "o B(17) longo do primeiro compasso leva vibrato");
+        assertFalse(zw3.alphaTex().contains("-17.1"),
+                "o prefixo '-' vira casa negativa no alphaTex 1.8.4");
+        assertFalse(zw3.alphaTex().contains("-14.4"),
+                "o prefixo '-' vira casa negativa no alphaTex 1.8.4");
+        assertFalse(zw3.alphaTex().contains("{t}{h}"),
+                "o alphaTex 1.8.4 aceita um unico bloco de propriedades por nota (AT205)");
+        assertTrue(zw3.alphaTex().contains(
+                        ":4 17.1{ b (0 4 4 0) } { d } :16 17.1{ t h } 15.1 :4 17.2{ v }"),
+                "bend release no 17 ligado, quarto pontuado, e vibrato no B(17)");
+        assertTrue(zw3.alphaTex().contains("17.1{ t h }"),
+                "o destino da ligadura usa t e divide o bloco com o pull-off");
+        assertTrue(zw3.alphaTex().contains(":4 17.2{ v }"),
+                "B(17) fica na região de oitava da segunda corda, não na primeira");
+        assertFalse(zw3.alphaTex().contains("17.2{ b"),
+                "o último compasso não tem bend: o 17 do compasso 2 é, na verdade, 15");
+        assertTrue(zw3.alphaTex().contains("14.1 15.2 14.1 15.2 14.3{ sl } 12.3 14.4"),
+                "o último compasso desce 14-15-14-15 antes do slide 14s12");
+        assertTrue(zw3.alphaTex().contains(":4 14.4{ t v }"),
+                "última D(14) soma tempo da anterior com ligadura e vibrato");
+        assertEquals(List.of(0, 4, 4, 0),
+                compassosZw3.get(0).golpes().get(0).notas().get(0).bendPontos(),
+                "bend release sobe, sustenta no topo e volta ao valor de origem");
+        assertTrue(compassosZw3.get(0).golpes().get(0).notas().get(0).tie());
+        assertFalse(compassosZw3.get(0).golpes().get(0).notas().get(0).vibrato());
+        assertTrue(compassosZw3.get(0).golpes().get(3).notas().get(0).vibrato(),
+                "B(17) do primeiro compasso tem vibrato");
+        assertEquals(2, compassosZw3.get(0).golpes().get(3).notas().get(0).corda());
+        assertEquals(17, compassosZw3.get(0).golpes().get(3).notas().get(0).traste());
+        for (int i = 4; i < 7; i++) {
+            assertEquals("3", compassosZw3.get(0).golpes().get(i).tuplet());
+            assertEquals(4.0 / 3.0, compassosZw3.get(0).golpes().get(i).unidades(), 0.001);
+        }
+        assertEquals(10, compassosZw3.get(1).golpes().size());
+        for (int i = 0; i < 9; i++) {
+            assertEquals("3", compassosZw3.get(1).golpes().get(i).tuplet());
+            assertEquals(4.0 / 3.0, compassosZw3.get(1).golpes().get(i).unidades(), 0.001);
+        }
+        assertEquals(4.0 / 3.0, compassosZw3.get(1).golpes().get(8).unidades(), 0.001);
+        assertEquals(4.0, compassosZw3.get(1).golpes().get(9).unidades(), 0.001);
+        assertFalse(compassosZw3.get(1).golpes().get(9).parens());
+        var penultimoBend = compassosZw3.get(1).golpes().get(3).notas().get(0);
+        assertEquals(2, penultimoBend.corda());
+        assertEquals(15, penultimoBend.traste(),
+                "o último compasso não tem 17: a nota é B(15), sem bend");
+        assertTrue(penultimoBend.bendPontos().isEmpty());
+        var notaFinal = compassosZw3.get(1).golpes().get(9).notas().get(0);
+        assertEquals(4, notaFinal.corda());
+        assertEquals(14, notaFinal.traste());
+        assertTrue(notaFinal.tieDestino());
+        assertTrue(notaFinal.vibrato(), "vibrato na D(14) final, como no arquivo de referência");
+    }
+
+    @Test
     void bluesyTemQuatroGruposDeTercinaEBendFullFinalNaCasa8() {
         GeradorDeLicks.Lick bluesy = GeradorDeLicks.buscar(GeradorDeLicks.LICK_PENTA_BLUESY);
         List<GeradorDeLicks.CompassoDados> compassos = GeradorDeLicks.compassosDe(bluesy.id());
@@ -103,8 +242,8 @@ class LicksAuditoriaTest {
         assertEquals(8, nota.traste());
         assertTrue(nota.bendFull());
         assertTrue(bluesy.alphaTex().contains(":8 { tu 3 }"));
-        assertTrue(bluesy.alphaTex().contains(":1 8.2{b (0 4)}"));
-        assertEquals(5, contar(bluesy.alphaTex(), "{b (0 4)}"));
+        assertTrue(bluesy.alphaTex().contains(":1 8.2{ b (0 4) }"));
+        assertEquals(5, contar(bluesy.alphaTex(), "{ b (0 4) }"));
         assertEquals("Frase bluesy, muito usada no rock clássico e heavy tradicional.",
                 bluesy.referencia());
     }
@@ -158,10 +297,10 @@ class LicksAuditoriaTest {
         assertFalse(golpes.get(9).notas().get(0).pullOff());
 
         String texto = lick03.alphaTex();
-        assertTrue(texto.contains("7.3{b (0 4)}"), "bend full na primeira nota G(7)");
-        assertFalse(texto.contains("5.2{b (0 4)}"), "nao ha bend em B(5)");
-        assertTrue(texto.contains("8.2{h} 5.2"), "pull-off B(8)->B(5)");
-        assertTrue(texto.contains("8.3{h} 7.3{h} 5.3"), "pull-offs G(8)->G(7)->G(5)");
+        assertTrue(texto.contains("7.3{ b (0 4) }"), "bend full na primeira nota G(7)");
+        assertFalse(texto.contains("5.2{ b (0 4) }"), "nao ha bend em B(5)");
+        assertTrue(texto.contains("8.2{ h } 5.2"), "pull-off B(8)->B(5)");
+        assertTrue(texto.contains("8.3{ h } 7.3{ h } 5.3"), "pull-offs G(8)->G(7)->G(5)");
         assertTrue(texto.contains("8.3"), "passagem G(8) do PDF");
         assertFalse(texto.contains(" r "), "Lick 03 nao tem pausas");
         assertEquals("", lick03.referencia());
@@ -174,7 +313,7 @@ class LicksAuditoriaTest {
         String primeiroCompasso = alphaTex.split("\\|")[0];
 
         // 1 colcheia (2 unidades) + 12 semicolcheias + acorde em colcheia.
-        assertTrue(primeiroCompasso.contains(":8 7.3{b (0 4)} :16 5.2"), primeiroCompasso);
+        assertTrue(primeiroCompasso.contains(":8 7.3{ b (0 4) } :16 5.2"), primeiroCompasso);
         assertTrue(primeiroCompasso.contains("7.4 :8 (5.2 5.3 )"), primeiroCompasso);
         assertEquals(2, contar(primeiroCompasso, ":8 "));
         assertEquals(1, contar(primeiroCompasso, ":16 "));
@@ -182,7 +321,10 @@ class LicksAuditoriaTest {
         int inicioSemicolcheias = primeiroCompasso.indexOf(":16 ") + 4;
         int fimSemicolcheias = primeiroCompasso.indexOf(" :8 (");
         String notas = primeiroCompasso.substring(inicioSemicolcheias, fimSemicolcheias).trim();
-        assertEquals(12, notas.split("\\s+").length, notas);
+        // As propriedades ficam dentro de um bloco ({ h }, { b (...) }); remove
+        // o bloco antes de contar as notas para nao somar os espacos internos.
+        String somenteNotas = notas.replaceAll("\\{[^}]*}", "").trim();
+        assertEquals(12, somenteNotas.split("\\s+").length, notas);
         assertFalse(alphaTex.contains(" r "), "Lick 03 nao tem pausas");
     }
 
@@ -194,6 +336,14 @@ class LicksAuditoriaTest {
                 assertFalse(texto.contains("♩"), lick.id());
                 assertFalse(texto.toLowerCase().contains("bpm"), lick.id());
             }
+        }
+    }
+
+    @Test
+    void alphaTexUsaUmUnicoBlocoDePropriedadesPorNota() {
+        for (GeradorDeLicks.Lick lick : GeradorDeLicks.listar()) {
+            assertFalse(lick.alphaTex().contains("}{"),
+                    lick.id() + " - dois blocos seguidos falham com AT205 no alphaTab 1.8.4");
         }
     }
 
@@ -228,7 +378,7 @@ class LicksAuditoriaTest {
         List<String> valores = GeradorDeLicks.listar().stream()
                 .map(GeradorDeLicks.Lick::padraoOpcao)
                 .toList();
-        assertEquals(4, valores.stream().distinct().count());
+        assertEquals(7, valores.stream().distinct().count());
 
         Set<String> existentes = new HashSet<>();
         Arrays.stream(br.com.escalator.service.ModoMaior.values())

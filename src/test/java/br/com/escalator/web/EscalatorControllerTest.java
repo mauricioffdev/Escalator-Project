@@ -167,11 +167,12 @@ class EscalatorControllerTest {
 
     @Test
     void licksSaoSelecionaveisPeloValorDoDropdownPadrao() {
-        List<String> padroes = List.of("42", "43", "44", "45");
-        List<String> modos = List.of("5", "3", "3", "3");
+        List<String> padroes = List.of("42", "43", "44", "45", "46", "47", "48");
+        List<String> modos = List.of("5", "3", "3", "3", "14", "14", "14");
         List<String> referencias = List.of("",
                 "Frase bluesy, muito usada no rock clássico e heavy tradicional.",
-                "Frase estilo ZW (Zakk Wylde) no primeiro shape da penta de Am.", "");
+                "Frase estilo ZW (Zakk Wylde) no primeiro shape da penta de Am.", "",
+                "", "", "");
         for (int i = 0; i < padroes.size(); i++) {
             String padrao = padroes.get(i);
             ExtendedModelMap model = new ExtendedModelMap();
@@ -184,6 +185,7 @@ class EscalatorControllerTest {
                     model.getAttribute("rotuloTonica"), padrao);
             assertEquals(3, ((List<?>) model.getAttribute("licksPentaM7")).size());
             assertEquals(1, ((List<?>) model.getAttribute("licksMenorHarmonica")).size());
+            assertEquals(3, ((List<?>) model.getAttribute("licksZakkWylde")).size());
             assertNull(model.getAttribute("erro"), padrao);
             ResultadoEstudo resultado = (ResultadoEstudo) model.getAttribute("resultado");
             assertNotNull(resultado, padrao);
@@ -194,13 +196,16 @@ class EscalatorControllerTest {
     @Test
     void urlsLegadasComParametroLickContinuamFuncionando() {
         List<String> licks = List.of("frigio-dominante", "penta-m7-bluesy",
-                "penta-m7-zw", "penta-m7-03");
-        List<String> padroes = List.of("42", "43", "44", "45");
-        List<String> titulos = List.of("Lick 1", "Lick 1", "Lick 2", "Lick 3");
-        List<String> modos = List.of("5", "3", "3", "3");
+                "penta-m7-zw", "penta-m7-03", "zakk-wylde-1", "zakk-wylde-2",
+                "zakk-wylde-3");
+        List<String> padroes = List.of("42", "43", "44", "45", "46", "47", "48");
+        List<String> titulos = List.of("Lick 1", "Lick 1", "Lick 2", "Lick 3",
+                "Lick 1", "Lick 2", "Lick 3");
+        List<String> modos = List.of("5", "3", "3", "3", "14", "14", "14");
         List<String> referencias = List.of("",
                 "Frase bluesy, muito usada no rock clássico e heavy tradicional.",
-                "Frase estilo ZW (Zakk Wylde) no primeiro shape da penta de Am.", "");
+                "Frase estilo ZW (Zakk Wylde) no primeiro shape da penta de Am.", "",
+                "", "", "");
         for (int i = 0; i < licks.size(); i++) {
             String lick = licks.get(i);
             ExtendedModelMap model = new ExtendedModelMap();
@@ -216,6 +221,31 @@ class EscalatorControllerTest {
             assertEquals(referencias.get(i), resultado.referencia(), lick);
             assertEquals(lick, model.getAttribute("lickSelecionado"));
         }
+    }
+
+    @Test
+    void modo14SemPadraoValidoEntraNoPrimeiroLickDoGrupo() {
+        ExtendedModelMap model = new ExtendedModelMap();
+
+        controller.index("14", "Am/C", "1", "", true, model);
+
+        assertEquals("46", model.getAttribute("padraoSelecionado"));
+        assertEquals("14", model.getAttribute("modoSelecionado"));
+        assertNull(model.getAttribute("erro"));
+        ResultadoEstudo resultado = (ResultadoEstudo) model.getAttribute("resultado");
+        assertNotNull(resultado);
+        assertEquals("Lick 1", resultado.titulo());
+        assertEquals("", resultado.referencia());
+    }
+
+    @Test
+    void controllerDisponibilizaGrupoZakkWyldeNoTemplate() {
+        ExtendedModelMap model = new ExtendedModelMap();
+        controller.index("14", "Am/C", "47", "", false, model);
+
+        assertEquals(3, ((List<?>) model.getAttribute("licksZakkWylde")).size());
+        assertEquals("14", model.getAttribute("modoSelecionado"));
+        assertNull(model.getAttribute("erro"));
     }
 
     @Test

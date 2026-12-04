@@ -103,6 +103,8 @@ public class EscalatorController {
                 GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_PENTA_M7));
         model.addAttribute("licksMenorHarmonica",
                 GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_MENOR_HARMONICA));
+        model.addAttribute("licksZakkWylde",
+                GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_ZAKK_WYLDE));
         model.addAttribute("lickSelecionado", lickEscolhido == null ? "" : lickEscolhido.id());
 
         if (gerar && lickLegadoInvalido) {
@@ -157,6 +159,11 @@ public class EscalatorController {
         // controller ajusta o modo efetivo antes de gerar ou renderizar.
         if (GeradorDeLicks.porPadrao(padrao) != null) {
             return padrao;
+        }
+        // O grupo Zakk Wylde não é uma escala de estudo: sem um lick válido na
+        // URL, entra no primeiro lick do grupo em vez de gerar um shape comum.
+        if (GeradorDeLicks.MODO_ZAKK_WYLDE.equals(modo)) {
+            return GeradorDeLicks.PADRAO_ZW_1;
         }
         if ("5".equals(modo)
                 && !"1".equals(padrao)

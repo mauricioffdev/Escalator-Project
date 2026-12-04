@@ -1,0 +1,1098 @@
+{
+  "versao" : 1,
+  "descricao" : "Catalogo de licks fixos, espelho legivel de GeradorDeLicks.java",
+  "convencaoTitulo" : "Lick N - escala identificada pelo grupo do dropdown",
+  "licks" : [ {
+    "id" : "zakk-wylde-1",
+    "padraoOpcao" : "46",
+    "modo" : "14",
+    "titulo" : "Lick 1",
+    "notasFormatadas" : "[E, F#, G, A, A#, B, D]",
+    "nomePadrao" : "Lick 1 - Zakk Wylde",
+    "referencia" : "",
+    "compassos" : [ {
+      "numero" : 1,
+      "duracao" : ":16",
+      "tuplet" : null,
+      "golpes" : [ {
+        "unidades" : 4.0,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 15,
+          "bendFull" : true,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ 0, 4 ]
+        } ]
+      }, {
+        "unidades" : 2.0,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 2.0,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 0.6666666666666666,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : true,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 0.6666666666666666,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : true,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 0.6666666666666666,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 2.0,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 2.0,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 2.0,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 15,
+          "bendFull" : true,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ 0, 4 ]
+        } ]
+      } ]
+    }, {
+      "numero" : 2,
+      "duracao" : ":8",
+      "tuplet" : "3",
+      "golpes" : [ {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : true,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 14,
+          "bendFull" : true,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ 0, 4 ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : true,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      } ]
+    }, {
+      "numero" : 3,
+      "duracao" : ":4",
+      "tuplet" : null,
+      "golpes" : [ {
+        "unidades" : 4.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 14,
+          "bendFull" : true,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ 0, 4 ]
+        } ]
+      }, {
+        "unidades" : 2.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 2.0,
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 14,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 8.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      } ]
+    } ],
+    "alphaTex" : "\\title \"Lick 1\"\n\\tuning (E4 B3 G3 D3 A2 E2) { hide }\n\\instrument 29\n\\ts 4 4\n\\ks C\n:4 15.2{ b (0 4) } :8 12.1 15.1 :16 { tu 3 } 12.1{ h } 15.1{ h } 12.1 :8 15.2 12.1 15.2{ b (0 4) } |\n:8 { tu 3 } 12.1 15.2{ h } 12.2 14.3{ b (0 4) } 12.2 12.1 15.2{ h } 12.2 15.3 15.2 15.3 12.2 |\n:4 14.3{ b (0 4) } :8 12.3 14.4 :2 12.3 |\n",
+    "tablatura" : "e |---12-15-12h15p12----12----|12-------------12-------------------|------------|\r\nB |15b---------------15----15b|---15p12----12----15p12----15----12-|------------|\r\nG |---------------------------|---------14b------------15----15----|14b12----12-|\r\nD |---------------------------|------------------------------------|------14----|\r\nA |---------------------------|------------------------------------|------------|\r\nE |---------------------------|------------------------------------|------------|"
+  }, {
+    "id" : "zakk-wylde-2",
+    "padraoOpcao" : "47",
+    "modo" : "14",
+    "titulo" : "Lick 2",
+    "notasFormatadas" : "[E, F#, G, A, A#, B, D]",
+    "nomePadrao" : "Lick 2 - Zakk Wylde",
+    "referencia" : "",
+    "compassos" : [ {
+      "numero" : 1,
+      "duracao" : ":16",
+      "tuplet" : null,
+      "golpes" : [ {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 10,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 10,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 14,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 14,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 14,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      } ]
+    }, {
+      "numero" : 2,
+      "duracao" : ":16",
+      "tuplet" : null,
+      "golpes" : [ {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 9,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 9,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 9,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 7,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 9,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 7,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 7,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 5,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 5,
+          "traste" : 7,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 5,
+          "traste" : 5,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 2.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 7,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : true,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 2.0,
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 9,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      } ]
+    } ],
+    "alphaTex" : "\\title \"Lick 2\"\n\\tuning (E4 B3 G3 D3 A2 E2) { hide }\n\\instrument 29\n\\ts 4 4\n\\ks C\n:16 10.2 12.2 10.1 12.1 15.1 12.1 15.2 12.2 14.3 12.3 15.2 12.2 14.3 12.3 14.4 12.4 |\n:16 12.3 9.3 12.4 9.4 9.3 7.3 9.4 7.4 7.4 5.4 7.5 5.5 :8 7.3{ sl } 9.3 |\n",
+    "tablatura" : "e |------10-12-15-12-------------------------------|------------------------------------------|\r\nB |10-12-------------15-12-------15-12-------------|------------------------------------------|\r\nG |------------------------14-12-------14-12-------|12-9--------9--7--------------------7s-9--|\r\nD |------------------------------------------14-12-|------12-9--------9--7--7--5--------------|\r\nA |------------------------------------------------|------------------------------7--5--------|\r\nE |------------------------------------------------|------------------------------------------|"
+  }, {
+    "id" : "zakk-wylde-3",
+    "padraoOpcao" : "48",
+    "modo" : "14",
+    "titulo" : "Lick 3",
+    "notasFormatadas" : "[E, F#, G, A, A#, B, D]",
+    "nomePadrao" : "Lick 3 - Zakk Wylde",
+    "referencia" : "",
+    "compassos" : [ {
+      "numero" : 1,
+      "duracao" : ":8",
+      "tuplet" : null,
+      "golpes" : [ {
+        "unidades" : 6.0,
+        "ponto" : true,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 17,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : true,
+          "tieDestino" : false,
+          "bendPontos" : [ 0, 4, 4, 0 ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 17,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : true,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : true,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.0,
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 4.0,
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 17,
+          "bendFull" : false,
+          "vibrato" : true,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : true,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 17,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      } ]
+    }, {
+      "numero" : 2,
+      "duracao" : ":8",
+      "tuplet" : null,
+      "golpes" : [ {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 14,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : true,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : true,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 14,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 1,
+          "traste" : 14,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 2,
+          "traste" : 15,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 14,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : true,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 3,
+          "traste" : 12,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 1.3333333333333333,
+        "tuplet" : "3",
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 14,
+          "bendFull" : false,
+          "vibrato" : false,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : true,
+          "tieDestino" : false,
+          "bendPontos" : [ ]
+        } ]
+      }, {
+        "unidades" : 4.0,
+        "notas" : [ {
+          "corda" : 4,
+          "traste" : 14,
+          "bendFull" : false,
+          "vibrato" : true,
+          "pullOff" : false,
+          "hammerOn" : false,
+          "slide" : false,
+          "tie" : false,
+          "tieDestino" : true,
+          "bendPontos" : [ ]
+        } ]
+      } ]
+    } ],
+    "alphaTex" : "\\title \"Lick 3\"\n\\tuning (E4 B3 G3 D3 A2 E2) { hide }\n\\instrument 29\n\\ts 4 4\n\\ks C\n:4 17.1{ b (0 4 4 0) } { d } :16 17.1{ t h } 15.1 :4 17.2{ v } :8 { tu 3 } 15.1{ h } 17.1 15.1 |\n:8 { tu 3 } 14.1{ h } 15.1{ h } 14.1 15.2 14.1 15.2 14.3{ sl } 12.3 14.4 :4 14.4{ t v } |\n",
+    "tablatura" : "e |17L17p15----15h17-15-|14h15p14----14----------------|\r\nB |---------17----------|---------15----15-------------|\r\nG |---------------------|------------------14s12-------|\r\nD |---------------------|------------------------14L14-|\r\nA |---------------------|------------------------------|\r\nE |---------------------|------------------------------|"
+  } ]
+}

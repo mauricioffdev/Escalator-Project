@@ -24,9 +24,11 @@ class LicksJsonTest {
 
     @Test
     void jsonEhEspelhoFielDoCatalogo() throws Exception {
-        JsonNode raiz = ler("tabs-kb/json/licks-penta-am-m7.json");
-        assertEquals(1, raiz.get("versao").asInt());
-        JsonNode licks = raiz.get("licks");
+        for (String arquivo : List.of("tabs-kb/json/licks-penta-am-m7.json",
+                "tabs-kb/json/licks-zakk-wylde.json")) {
+            assertEquals(1, ler(arquivo).get("versao").asInt());
+        }
+        List<JsonNode> licks = lerTodosOsLicks();
         assertEquals(GeradorDeLicks.listar().size(), licks.size());
 
         List<GeradorDeLicks.Lick> catalogo = GeradorDeLicks.listar();
@@ -49,8 +51,7 @@ class LicksJsonTest {
 
     @Test
     void compassosDoJsonSaoEspelhoDasListasDoCatalogo() throws Exception {
-        JsonNode licks = ler("tabs-kb/json/licks-penta-am-m7.json").get("licks");
-        for (JsonNode lick : licks) {
+        for (JsonNode lick : lerTodosOsLicks()) {
             String id = lick.get("id").asText();
             List<GeradorDeLicks.CompassoDados> esperados = GeradorDeLicks.compassosDe(id);
             JsonNode compassos = lick.get("compassos");
@@ -61,7 +62,7 @@ class LicksJsonTest {
                 JsonNode compasso = compassos.get(c);
                 assertEquals(esperado.numero(), compasso.get("numero").asInt());
                 assertEquals(esperado.duracao(), compasso.get("duracao").asText());
-                assertEquals(esperado.tuplet(), compasso.has("tuplet")
+                assertEquals(esperado.tuplet(), compasso.has("tuplet") && !compasso.get("tuplet").isNull()
                         ? compasso.get("tuplet").asText() : null);
                 assertEquals(esperado.golpes().size(), compasso.get("golpes").size());
 
@@ -71,6 +72,13 @@ class LicksJsonTest {
                     JsonNode golpe = compasso.get("golpes").get(g);
                     assertEquals(golpeEsperado.unidades(), golpe.get("unidades").asDouble(), 0.0001,
                             id + " - compasso " + (c + 1) + " golpe " + (g + 1));
+                    assertEquals(golpeEsperado.tuplet(), golpe.has("tuplet") && !golpe.get("tuplet").isNull()
+                            ? golpe.get("tuplet").asText() : null,
+                            id + " - quiáltera do compasso " + (c + 1) + " golpe " + (g + 1));
+                    assertEquals(golpeEsperado.ponto(), golpe.path("ponto").asBoolean(false),
+                            id + " - duração pontuada do compasso " + (c + 1) + " golpe " + (g + 1));
+                    assertEquals(golpeEsperado.parens(), golpe.path("parens").asBoolean(false),
+                            id + " - parênteses do compasso " + (c + 1) + " golpe " + (g + 1));
                     soma += golpe.get("unidades").asDouble();
                     assertEquals(golpeEsperado.notas().size(), golpe.get("notas").size());
 
@@ -82,6 +90,17 @@ class LicksJsonTest {
                         assertEquals(notaEsperada.bendFull(), nota.get("bendFull").asBoolean());
                         assertEquals(notaEsperada.vibrato(), nota.get("vibrato").asBoolean());
                         assertEquals(notaEsperada.pullOff(), nota.get("pullOff").asBoolean());
+                        assertEquals(notaEsperada.hammerOn(), nota.get("hammerOn").asBoolean());
+                        assertEquals(notaEsperada.slide(), nota.get("slide").asBoolean());
+                        assertEquals(notaEsperada.tie(), nota.get("tie").asBoolean());
+                        assertEquals(notaEsperada.tieDestino(),
+                                nota.get("tieDestino").asBoolean());
+                        JsonNode bendPontos = nota.get("bendPontos");
+                        assertNotNull(bendPontos, id);
+                        assertEquals(notaEsperada.bendPontos().size(), bendPontos.size(), id);
+                        for (int b = 0; b < notaEsperada.bendPontos().size(); b++) {
+                            assertEquals(notaEsperada.bendPontos().get(b), bendPontos.get(b).asInt(), id);
+                        }
                     }
                 }
                 assertEquals(16.0, soma, 0.001,
@@ -109,6 +128,9 @@ class LicksJsonTest {
         assertEquals("Lick N", convencao.get("tituloNaTab").asText());
         assertEquals("3", convencao.get("modoPentatonicaM7").asText());
         assertEquals("5", convencao.get("modoMenorHarmonica").asText());
+        assertEquals("14", convencao.get("modoZakkWylde").asText());
+        assertEquals("14", convencao.get("gruposDoDropdown")
+                .get("grupo-licks-zakk-wylde").asText());
         for (GeradorDeLicks.Lick lick : GeradorDeLicks.listar()) {
             assertTrue(lick.titulo().matches("Lick [123]"), lick.id());
         }
@@ -122,8 +144,7 @@ class LicksJsonTest {
         assertTrue(regra.contains("proveniência"));
         assertTrue(convencao.get("regras").toString().contains("proveniência"));
 
-        JsonNode licks = ler("tabs-kb/json/licks-penta-am-m7.json").get("licks");
-        for (JsonNode lick : licks) {
+        for (JsonNode lick : lerTodosOsLicks()) {
             String id = lick.get("id").asText();
             String referencia = lick.get("referencia").asText().toLowerCase();
             for (String termo : List.of("fonte", "arquivo", "guitar pro", "faixa", "compasso",
@@ -139,8 +160,7 @@ class LicksJsonTest {
         assertTrue(convencao.get("velocidade").asText().contains("player"));
         assertTrue(convencao.get("regras").toString().contains("BPM"));
 
-        JsonNode licks = ler("tabs-kb/json/licks-penta-am-m7.json").get("licks");
-        for (JsonNode lick : licks) {
+        for (JsonNode lick : lerTodosOsLicks()) {
             String id = lick.get("id").asText();
             for (String campo : List.of("alphaTex", "tablatura", "referencia")) {
                 String texto = lick.get(campo).asText().toLowerCase();
@@ -181,6 +201,43 @@ class LicksJsonTest {
     }
 
     @Test
+    void cromaticasDoGrupoZakkWyldeEstaoDocumentadasNoContrato() throws Exception {
+        Set<String> documentadas = new java.util.HashSet<>();
+        for (JsonNode excecao : ler("tabs-kb/json/convencoes-licks.json")
+                .get("notasCromaticasDocumentadas")) {
+            String chave = excecao.get("lick").asText() + ":"
+                    + excecao.get("corda").asInt() + ":" + excecao.get("traste").asInt();
+            if (chave.startsWith("zakk-wylde-")) {
+                documentadas.add(chave);
+            }
+        }
+        Set<String> tocadas = new java.util.HashSet<>();
+
+        for (JsonNode lick : ler("tabs-kb/json/licks-zakk-wylde.json").get("licks")) {
+            String id = lick.get("id").asText();
+            for (JsonNode compasso : lick.get("compassos")) {
+                for (JsonNode golpe : compasso.get("golpes")) {
+                    for (JsonNode nota : golpe.get("notas")) {
+                        int corda = nota.get("corda").asInt();
+                        int traste = nota.get("traste").asInt();
+                        int classe = (CORDAS_ABERTAS[corda - 1] + traste) % 12;
+                        String chave = id + ":" + corda + ":" + traste;
+                        boolean ok = PENTA_AM.contains(classe) || documentadas.contains(chave);
+                        assertTrue(ok, () -> id + " sem excecao documentada: corda "
+                                + corda + " casa " + traste);
+                        if (!PENTA_AM.contains(classe)) {
+                            tocadas.add(chave);
+                        }
+                    }
+                }
+            }
+            assertEquals("", lick.get("referencia").asText(), id);
+        }
+        assertEquals(documentadas, tocadas,
+                "toda cromatica documentada do grupo ZW deve existir no catalogo (sem excecoes fantasma)");
+    }
+
+    @Test
     void arquivoDeFonteContemOsTextosUsadosNaAuditoria() throws Exception {
         String fonte = new String(Thread.currentThread().getContextClassLoader()
                 .getResourceAsStream("tabs-kb/json/licks-penta-am-m7-fonte.json").readAllBytes(),
@@ -194,6 +251,15 @@ class LicksJsonTest {
         assertTrue(raiz.get("glyphs").size() > 100);
         assertEquals(6, raiz.get("linhasTablatura").get("pagina1Lick1").size());
         assertEquals(6, raiz.get("linhasTablatura").get("pagina2Lick3").size());
+    }
+
+    private static List<JsonNode> lerTodosOsLicks() throws Exception {
+        List<JsonNode> todos = new java.util.ArrayList<>();
+        for (String arquivo : List.of("tabs-kb/json/licks-penta-am-m7.json",
+                "tabs-kb/json/licks-zakk-wylde.json")) {
+            ler(arquivo).get("licks").forEach(todos::add);
+        }
+        return todos;
     }
 
     private static JsonNode ler(String recurso) throws Exception {

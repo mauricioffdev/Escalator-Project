@@ -6,9 +6,23 @@
   "referencia": "Somente dicas de estilo ou execução (ex.: 'frase bluesy estilo Zakk', 'lick estilo Dime'). Nunca incluir proveniência (fonte, arquivo, faixa, compassos, página ou PDF). Lick sem dica fica com referência vazia.",
   "modoPentatonicaM7": "3",
   "modoMenorHarmonica": "5",
+  "modoZakkWylde": "14",
+  "grupoZakkWylde": {
+    "id": "zakk-wylde",
+    "modo": "14",
+    "padroes": [46, 47, 48],
+    "numeracao": "reinicia em Lick 1 dentro do grupo",
+    "estrutura": {
+      "zakk-wylde-1": "3 sistemas: sistema 1 com tercina de semicolcheias no 12h15h12, sistema 2 em 12 colcheias de tercina e sistema 3 em bend de quarter em G(14), eighth, eighth e half",
+      "zakk-wylde-2": "2 sistemas: 16 notas no primeiro e 14 no segundo",
+      "zakk-wylde-3": "2 sistemas: primeiro com quarto pontuado (6), duas semicolcheias (1, 1), B(17) na segunda corda (4) e tercina final; segundo com 9 colcheias de tercina e fechamento em :4"
+    },
+    "ligaduras": "origem L no ASCII; destino com a propriedade {t} no alphaTex (origem inferida pela nota anterior na mesma corda); {h} é independente"
+  },
   "gruposDoDropdown": {
     "grupo-licks-penta-m7": "3",
-    "grupo-licks-menor-harmonica": "5"
+    "grupo-licks-menor-harmonica": "5",
+    "grupo-licks-zakk-wylde": "14"
   },
   "regras": [
     "Cada escala mostra somente os seus licks; nenhum lick aparece em escala diferente.",
@@ -16,7 +30,14 @@
     "Frets, bends, vibratos e legatos vêm das posições do PDF; pausas só existem se o PDF as mostrar.",
     "Nenhuma marcação de BPM nas tabs ou na referência: {tempo N} e '♩ = N' são proibidos; a velocidade fica só no player.",
     "A referência textual só existe quando há dica de estilo/execução; nunca registrar proveniência (fonte, faixa, compassos, página ou PDF). Sem dica, referência vazia.",
-    "O acompanhamento (sistema inferior) permanece apenas como referência, sem evento tocável."
+    "O acompanhamento (sistema inferior) permanece apenas como referência, sem evento tocável.",
+    "O grupo Zakk Wylde é separado das escalas: modo 14, valores 46 a 48 e títulos Lick 1 a Lick 3 dentro do grupo.",
+    "Ligaduras ascendentes e descendentes são preservadas: h no ASCII e { h } no alphaTex; slide usa s e { sl }. A origem da ligadura é L no ASCII; o destino usa a propriedade t no alphaTex (isTieDestination do alphaTab 1.8.4), que infere a origem pela nota anterior na mesma corda. O prefixo '-' é proibido: -14.4 é lido como casa negativa.",
+    "O alphaTex 1.8.4 aceita só um bloco de propriedades por nota: { t h } é válido, mas {t}{h} falha com AT205 (Unrecognized property 'h'). Por isso o emissor junta todas as propriedades da nota num único bloco, separadas por espaço.",
+    "As figuras do Lick 1 do grupo Zakk Wylde vêm da notação: quarter na bend de abertura, colcheias nas notas isoladas, tercina de semicolcheias no 12h15h12, 12 colcheias de tercina no sistema 2 e quarter/eighth/eighth/half no sistema 3. A quiáltera é registrada por golpe no JSON e emitida como :16 { tu 3 } ou :8 { tu 3 } no alphaTex.",
+    "O bend usa { b (v1 v2 ...) } com valores em quartos de tom; o alphaTex distribui os offsets automaticamente (início, meio e fim). Para bend simples, dois valores bastam (0 e subida); o release usa quatro (0, subida, subida, volta), que distribui subida, sustentação no topo e volta em 0%, 33%, 66% e 100% da nota. A variante {be (offset valor ...)} é reservada a pares explícitos e não é usada nos licks.",
+    "No Lick 3 do grupo Zakk Wylde, o primeiro compasso abre com 17 ligado na primeira corda em quarto pontuado (6 unidades, emitido como :4 com { d }), com bend release { b (0 4 4 0) }: sobe 4 quartos de tom, sustenta no topo e volta ao valor de origem. O B(17) seguinte, na segunda corda, é um quarto com vibrato. O segundo compasso desce 14h15h14, 15, 14, 15, 14s12 e fecha em D(14) ligada e com vibrato; não há bend nesse compasso.",
+    "As cromáticas do grupo Zakk Wylde são passagens documentadas da transcrição, não notas da pentatônica de Am."
   ],
   "notasCromaticasDocumentadas": [
     {
@@ -25,6 +46,41 @@
       "traste": 8,
       "nota": "D#",
       "funcao": "passagem cromática entre G7 e G5, presente no PDF (página 2, X≈257)"
+    },
+    {
+      "lick": "zakk-wylde-1",
+      "corda": 2,
+      "traste": 12,
+      "nota": "B",
+      "funcao": "nota de passagem do padrão ZW, documentada na transcrição ASCII"
+    },
+    {
+      "lick": "zakk-wylde-1",
+      "corda": 3,
+      "traste": 15,
+      "nota": "A#",
+      "funcao": "nota da cadeia descendente do sistema 2, documentada na transcrição ASCII"
+    },
+    {
+      "lick": "zakk-wylde-2",
+      "corda": 2,
+      "traste": 12,
+      "nota": "B",
+      "funcao": "nota de passagem do primeiro sistema, documentada na transcrição ASCII"
+    },
+    {
+      "lick": "zakk-wylde-2",
+      "corda": 4,
+      "traste": 9,
+      "nota": "B",
+      "funcao": "passagem cromática do final do segundo sistema, documentada na transcrição ASCII"
+    },
+    {
+      "lick": "zakk-wylde-3",
+      "corda": 1,
+      "traste": 14,
+      "nota": "F#",
+      "funcao": "cadeia de ligaduras cromáticas do padrão ZW, documentada na transcrição ASCII"
     }
   ]
 }

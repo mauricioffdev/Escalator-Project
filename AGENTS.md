@@ -8,7 +8,7 @@
 
 ## 2. Regras Musicais Estritas (Zero Alucinação)
 - **Título dos licks:** sempre `Lick N` (N sequencial dentro da escala) na tablatura e no `\title` do alphaTex. Nunca incluir escala/estilo no título — o dropdown já identifica a escala. Contrato salvo em `src/main/resources/tabs-kb/json/convencoes-licks.json`.
-- **Organização dos licks:** cada modo de estudo mostra somente o seu grupo (`Pentatônica m7` e `Menor Harmônica` hoje). O lick de Frígio Dominante pertence à menor harmônica, nunca à pentatônica.
+- **Organização dos licks:** cada modo de estudo mostra somente o seu grupo (`Pentatônica m7`, `Menor Harmônica` e `Zakk Wylde`). O lick de Frígio Dominante pertence à menor harmônica, nunca à pentatônica; os licks de Zakk Wylde têm numeração própria, reiniciando em `Lick 1`.
 - **Fidelidade ao Braço da Guitarra:** Afinação padrão (E2 A2 D3 G3 B3 E4) como base, respeitando estritamente o mapeamento casa/corda e enarmonia correta conforme o campo harmônico/escala.
 - **Base de Conhecimento (Tabs do Autor):** Licks e padrões de digitação devem ser indexados e recuperados (abordagem RAG) a partir das tablaturas reais fornecidas pelo autor no repositório, preservando mecânicas reais de guitarra (alternate picking, economy, sweep, legato, saltos de corda, bends, vibratos e subdivisões rítmicas).
 - **Rítmica e Compassos:** Todo lick gerado ou recuperado deve fechar matematicamente dentro da fórmula de compasso definida (ex: 4/4, 3/4, 6/8, 5/4) e manter sintaxe válida para o AlphaTab (`alphaTex`).
