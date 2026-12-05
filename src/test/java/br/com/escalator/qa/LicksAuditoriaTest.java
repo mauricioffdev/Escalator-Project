@@ -36,7 +36,7 @@ class LicksAuditoriaTest {
     @Test
     void titulosDaTabSaoSempreLickN() {
         for (GeradorDeLicks.Lick lick : GeradorDeLicks.listar()) {
-            assertTrue(lick.titulo().matches("Lick [123]"), lick.id() + ": " + lick.titulo());
+            assertTrue(lick.titulo().matches("Lick (?:[1-9]|10)"), lick.id() + ": " + lick.titulo());
             assertTrue(lick.alphaTex().startsWith("\\title \"" + lick.titulo() + "\"\n"),
                     lick.id() + " - titulo do alphaTex");
         }
@@ -47,6 +47,7 @@ class LicksAuditoriaTest {
         assertEquals(1, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_MENOR_HARMONICA).size());
         assertEquals(3, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_PENTA_M7).size());
         assertEquals(3, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_ZAKK_WYLDE).size());
+        assertEquals(10, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_BLUES_HOT_LICKS).size());
         assertEquals(GeradorDeLicks.MODO_MENOR_HARMONICA,
                 GeradorDeLicks.buscar(GeradorDeLicks.LICK_FRIGIO_DOMINANTE).modo());
         for (String id : List.of(GeradorDeLicks.LICK_PENTA_BLUESY,
@@ -57,6 +58,18 @@ class LicksAuditoriaTest {
                 GeradorDeLicks.LICK_ZW_3)) {
             assertEquals(GeradorDeLicks.MODO_ZAKK_WYLDE, GeradorDeLicks.buscar(id).modo());
             assertEquals("", GeradorDeLicks.buscar(id).referencia());
+            assertEquals("Em/G", GeradorDeLicks.buscar(id).tonica());
+            assertTrue(GeradorDeLicks.buscar(id).notasFormatadas().startsWith("[E,"),
+                    id + " deve exibir a tonica E no braco");
+        }
+        for (String id : List.of(GeradorDeLicks.LICK_BHL_1, GeradorDeLicks.LICK_BHL_2,
+                GeradorDeLicks.LICK_BHL_3, GeradorDeLicks.LICK_BHL_4,
+                GeradorDeLicks.LICK_BHL_5, GeradorDeLicks.LICK_BHL_6,
+                GeradorDeLicks.LICK_BHL_7, GeradorDeLicks.LICK_BHL_8,
+                GeradorDeLicks.LICK_BHL_9, GeradorDeLicks.LICK_BHL_10)) {
+            assertEquals(GeradorDeLicks.MODO_BLUES_HOT_LICKS, GeradorDeLicks.buscar(id).modo());
+            assertEquals("", GeradorDeLicks.buscar(id).referencia());
+            assertEquals("Em/G", GeradorDeLicks.buscar(id).tonica());
             assertTrue(GeradorDeLicks.buscar(id).notasFormatadas().startsWith("[E,"),
                     id + " deve exibir a tonica E no braco");
         }
@@ -378,7 +391,7 @@ class LicksAuditoriaTest {
         List<String> valores = GeradorDeLicks.listar().stream()
                 .map(GeradorDeLicks.Lick::padraoOpcao)
                 .toList();
-        assertEquals(7, valores.stream().distinct().count());
+        assertEquals(17, valores.stream().distinct().count());
 
         Set<String> existentes = new HashSet<>();
         Arrays.stream(br.com.escalator.service.ModoMaior.values())

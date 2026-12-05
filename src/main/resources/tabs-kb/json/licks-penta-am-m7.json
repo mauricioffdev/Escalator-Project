@@ -11,6 +11,7 @@
                       "notasFormatadas":  "[E, F, G#, A, B, C, D]",
                       "nomePadrao":  "Lick 1 - Menor Harmônica (Frígio Dominante)",
                       "referencia":  "",
+                      "tonica":  "Em/G",
                       "compassos":  [
                                         {
                                             "numero":  1,
@@ -697,6 +698,7 @@
                       "notasFormatadas":  "[A, C, D, E, G]",
                       "nomePadrao":  "Lick 1 - Pentatônica m7",
                       "referencia":  "Frase bluesy, muito usada no rock clássico e heavy tradicional.",
+                      "tonica":  "Am/C",
                       "compassos":  [
                                         {
                                             "numero":  1,
@@ -988,6 +990,7 @@
                       "notasFormatadas":  "[A, C, D, E, G]",
                       "nomePadrao":  "Lick 2 - Pentatônica m7",
                       "referencia":  "Frase estilo ZW (Zakk Wylde) no primeiro shape da penta de Am.",
+                      "tonica":  "Am/C",
                       "compassos":  [
                                         {
                                             "numero":  1,
@@ -1521,6 +1524,7 @@
                       "notasFormatadas":  "[A, C, D, E, G]",
                       "nomePadrao":  "Lick 3 - Pentatônica m7",
                       "referencia":  "",
+                      "tonica":  "Am/C",
                       "compassos":  [
                                         {
                                             "numero":  1,

@@ -10,10 +10,10 @@
     "notasFormatadas" : "[E, F#, G, A, A#, B, D]",
     "nomePadrao" : "Lick 1 - Zakk Wylde",
     "referencia" : "",
+    "tonica" : "Em/G",
     "compassos" : [ {
       "numero" : 1,
       "duracao" : ":16",
-      "tuplet" : null,
       "golpes" : [ {
         "unidades" : 4.0,
         "notas" : [ {
@@ -320,7 +320,6 @@
     }, {
       "numero" : 3,
       "duracao" : ":4",
-      "tuplet" : null,
       "golpes" : [ {
         "unidades" : 4.0,
         "notas" : [ {
@@ -389,10 +388,10 @@
     "notasFormatadas" : "[E, F#, G, A, A#, B, D]",
     "nomePadrao" : "Lick 2 - Zakk Wylde",
     "referencia" : "",
+    "tonica" : "Em/G",
     "compassos" : [ {
       "numero" : 1,
       "duracao" : ":16",
-      "tuplet" : null,
       "golpes" : [ {
         "unidades" : 1.0,
         "notas" : [ {
@@ -621,7 +620,6 @@
     }, {
       "numero" : 2,
       "duracao" : ":16",
-      "tuplet" : null,
       "golpes" : [ {
         "unidades" : 1.0,
         "notas" : [ {
@@ -830,10 +828,10 @@
     "notasFormatadas" : "[E, F#, G, A, A#, B, D]",
     "nomePadrao" : "Lick 3 - Zakk Wylde",
     "referencia" : "",
+    "tonica" : "Em/G",
     "compassos" : [ {
       "numero" : 1,
       "duracao" : ":8",
-      "tuplet" : null,
       "golpes" : [ {
         "unidades" : 6.0,
         "ponto" : true,
@@ -940,7 +938,6 @@
     }, {
       "numero" : 2,
       "duracao" : ":8",
-      "tuplet" : null,
       "golpes" : [ {
         "unidades" : 1.3333333333333333,
         "tuplet" : "3",
@@ -1093,6 +1090,6 @@
       } ]
     } ],
     "alphaTex" : "\\title \"Lick 3\"\n\\tuning (E4 B3 G3 D3 A2 E2) { hide }\n\\instrument 29\n\\ts 4 4\n\\ks C\n:4 17.1{ b (0 4 4 0) } { d } :16 17.1{ t h } 15.1 :4 17.2{ v } :8 { tu 3 } 15.1{ h } 17.1 15.1 |\n:8 { tu 3 } 14.1{ h } 15.1{ h } 14.1 15.2 14.1 15.2 14.3{ sl } 12.3 14.4 :4 14.4{ t v } |\n",
-    "tablatura" : "e |17L17p15----15h17-15-|14h15p14----14----------------|\r\nB |---------17----------|---------15----15-------------|\r\nG |---------------------|------------------14s12-------|\r\nD |---------------------|------------------------14L14-|\r\nA |---------------------|------------------------------|\r\nE |---------------------|------------------------------|"
+    "tablatura" : "e |17bL17p15----15h17-15-|14h15p14----14----------------|\r\nB |---------17----------|---------15----15-------------|\r\nG |---------------------|------------------14s12-------|\r\nD |---------------------|------------------------14L14-|\r\nA |---------------------|------------------------------|\r\nE |---------------------|------------------------------|"
   } ]
 }

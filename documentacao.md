@@ -47,11 +47,12 @@ A base local de tablaturas e contratos fica em `src/main/resources/tabs-kb/`:
 
 * `pdf/`: material de referência (PDF, TXT e imagem) usado para derivar os licks. Os arquivos de referência não entram neste commit; o que é versionado são os dados derivados em `json/`.
 * `json/licks-penta-am-m7-fonte.json`: dados posicionais extraídos da fonte original (glifos, palavras e linhas da tablatura), usados como evidência nas auditorias musicais.
-* `json/licks-penta-am-m7.json`: espelho legível dos licks das escalas, gerado a partir dos DTOs públicos. Contém `id`, `padraoOpcao`, `modo`, `titulo`, `alphaTex`, `tablatura`, `referencia` e os compassos com `unidades`, `tuplet`, `ponto`, `parens`, `bendPontos` e os sinalizadores `bendFull`, `vibrato`, `pullOff`, `hammerOn`, `slide`, `tie` e `tieDestino`.
+* `json/licks-penta-am-m7.json`: espelho legível dos licks das escalas, gerado a partir dos DTOs públicos. Contém `id`, `padraoOpcao`, `modo`, `titulo`, `tonica`, `alphaTex`, `tablatura`, `referencia` e os compassos com `unidades`, `tuplet`, `ponto`, `parens`, `bendPontos` e os sinalizadores `bendFull`, `vibrato`, `pullOff`, `hammerOn`, `slide`, `tie` e `tieDestino`.
 * `json/licks-zakk-wylde.json`: espelho separado do grupo Zakk Wylde, com a mesma estrutura.
+* `json/licks-blues-hot-licks.json`: espelho separado dos dez licks de Blues Hot Licks, com a mesma estrutura e tônica fixa `Em/G`.
 * `json/convencoes-licks.json`: contrato aplicado a todo lick novo (título, grupo por escala, velocidade, referência e notas cromáticas documentadas).
 
-`GeradorDeLicks` centraliza sete licks prontos, selecionáveis pelo próprio dropdown **Padrão**:
+`GeradorDeLicks` centraliza dezessete licks prontos, selecionáveis pelo próprio dropdown **Padrão**:
 
 | Valor | ID legado | Escala | Título | Conteúdo |
 | --- | --- | --- | --- | --- |
@@ -62,18 +63,29 @@ A base local de tablaturas e contratos fica em `src/main/resources/tabs-kb/`:
 | `46` | `zakk-wylde-1` | Zakk Wylde (modo 14) | Lick 1 | três sistemas/compassos: bends em `B15` e `G14`, cadeia `e12h15h12` em tercina de semicolcheias, segundo sistema em 12 colcheias de tercina e final `G14->G12` em `quarter/eighth/eighth/half` |
 | `47` | `zakk-wylde-2` | Zakk Wylde (modo 14) | Lick 2 | 16 semicolcheias + sequência descendente com slide final `e7->e9` |
 | `48` | `zakk-wylde-3` | Zakk Wylde (modo 14) | Lick 3 | `e17` com bend release `{ b (0 4 4 0) }`, ligado e em quarto pontuado (6), pull para `e15`, `B17` na segunda corda com vibrato; segundo compasso com 9 tercinas, slide `G14->G12` e `D14` final ligada com vibrato |
+| `49` | `blues-hot-lick-1` | Blues Hot Licks (modo 15) | Lick 1 | dois compassos em semicolcheias com bend de meio tom em `E15`, hammer `E15-E16` e bends full; fecha em `D14` inteira |
+| `50` | `blues-hot-lick-2` | Blues Hot Licks (modo 15) | Lick 2 | doze colcheias de tercina descendo até `G9` ligado, sustentado no compasso final |
+| `51` | `blues-hot-lick-3` | Blues Hot Licks (modo 15) | Lick 3 | quatro compassos com bends, hammer/pull e acorde `B12+G12`; fecha em `E12` inteira |
+| `52` | `blues-hot-lick-4` | Blues Hot Licks (modo 15) | Lick 4 | slides em tercinas de colcheias e bend full em `E17`; fecha em `E15` |
+| `53` | `blues-hot-lick-5` | Blues Hot Licks (modo 15) | Lick 5 | dois compassos abertos em Em com bend de meio tom em `G2`, hammer/pull 3-0 e pull 2-0; fecha em `D2` |
+| `54` | `blues-hot-lick-6` | Blues Hot Licks (modo 15) | Lick 6 | alterna G, B e E com bend em `E14` e bend full em `E17` com vibrato |
+| `55` | `blues-hot-lick-7` | Blues Hot Licks (modo 15) | Lick 7 | sequência de semicolcheias, acordes `B+G` descendentes e `D14` final |
+| `56` | `blues-hot-lick-8` | Blues Hot Licks (modo 15) | Lick 8 | alterna B e E até `B17` ligado e sustentado com vibrato |
+| `57` | `blues-hot-lick-9` | Blues Hot Licks (modo 15) | Lick 9 | hammer `B12-B14`, descida até `G9` e bend full em `G11` |
+| `58` | `blues-hot-lick-10` | Blues Hot Licks (modo 15) | Lick 10 | alterna bends em `G11`, slides e hammer/pull `B15-B17-B15` até `E15` com vibrato |
 
-Os IDs legados continuam aceitos pelo parâmetro `lick` de URLs antigas; o valor de `padrao` tem prioridade. No template, cada escala mostra somente o seu grupo: os licks da pentatônica ficam abaixo dos shapes da pentatônica, o lick da menor harmônica abaixo dos shapes da menor harmônica e os três licks de Zakk Wylde em um optgroup exclusivo do modo 14. As passagens cromáticas do grupo Zakk Wylde estão registradas em `convencoes-licks.json`.
+Os IDs legados continuam aceitos pelo parâmetro `lick` de URLs antigas; o valor de `padrao` tem prioridade. No template, cada escala mostra somente o seu grupo: os licks da pentatônica ficam abaixo dos shapes da pentatônica, o lick da menor harmônica abaixo dos shapes da menor harmônica, os três licks de Zakk Wylde em um optgroup exclusivo do modo 14 e os dez licks de Blues Hot Licks em um optgroup logo abaixo do Zakk Wylde (modo 15). As passagens cromáticas do grupo Zakk Wylde estão registradas em `convencoes-licks.json`. Ao selecionar qualquer lick, o dropdown de tônica exibe o tom real do lick e continua desabilitado, pois licks não transpõem.
 
 #### 5. Sintaxe musical e regras permanentes dos licks
 
 * Durações em semicolcheias: `16`, `4`, `2` e `1` unidades viram `:1`, `:4`, `:8` e `:16` no AlphaTex; 6 unidades são um quarto pontuado, emitido como `:4 { d }`. Cada compasso é validado com soma exata de 16 unidades em 4/4, sem pausas implícitas.
 * Efeitos: `{ b (0 4) }` é bend full (dois semitons) e `{ b (0 4 4 0) }` é bend com release (sobe, sustenta e volta); `{ h }` é hammer-on/pull-off — o AlphaTab decide pela casa da nota seguinte na mesma corda —, `{ sl }` é slide e `{ v }` é vibrato. A origem da ligadura é `L` no ASCII; no alphaTex o **destino** é marcado com `{ t }` (a origem é inferida pela nota anterior na mesma corda). O prefixo `-` é proibido porque vira casa negativa. Todas as propriedades da mesma nota vão num único bloco (`{ t h }`, `{ t v }`); blocos seguidos como `{t}{h}` falham com AT205 no AlphaTab 1.8.4. Tercinas usam `:8 { tu 3 }` (colcheias) ou `:16 { tu 3 }` (semicolcheias), locais ou globais; sextinas usam `:16 { tu 6 }`.
 * Grupo Zakk Wylde: modo `14`, padrões `46`–`48`, três licks com numeração própria. O espelho `licks-zakk-wylde.json` é separado. A tônica musical do grupo é E; as passagens fora da pentatônica de Am estão documentadas em `convencoes-licks.json`.
-* Título na tablatura ASCII e no `\title` do AlphaTex é sempre `Lick N`, sequencial dentro do grupo (escala ou Zakk Wylde); escala e estilo são identificados pelo dropdown.
+* Grupo Blues Hot Licks: modo `15`, padrões `49`–`58`, dez licks com títulos `Lick 1` a `Lick 10`. O espelho `licks-blues-hot-licks.json` é separado. A tônica fixa é `Em/G` e os licks não transpõem.
+* Título na tablatura ASCII e no `\title` do AlphaTex é sempre `Lick N`, sequencial dentro do grupo (escala, Zakk Wylde ou Blues Hot Licks); escala e estilo são identificados pelo dropdown.
 * Velocidade: nenhuma marcação de BPM/tempo nas tabs ou na referência (`{tempo N}` e `♩ = N` são proibidos). A velocidade é controlada somente pelo player (`#playerTempo`).
 * Referência textual: só é preenchida quando há dica de estilo ou execução (ex.: `frase bluesy estilo Zakk`, `lick estilo Dime`). Nunca registra proveniência (fonte, arquivo, faixa, compassos, página ou PDF); sem dica, fica vazia e o rótulo some na tela.
 
 #### 6. Validação automatizada
 
-`LicksAuditoriaTest` confere compassos fechando 4/4, notas pertencentes à escala (com as exceções cromáticas documentadas), efeitos (incluindo bend release e ligaduras), durações reais do AlphaTex, bloco único de propriedades por nota e ausência de BPM/proveniência. `LicksJsonTest` garante que os dois JSONs são espelho fiel do catálogo e do contrato. `EscalatorControllerTest` cobre seleção por `padrao`/`lick`, modo efetivo, rótulo da tônica e referências. O fluxo termina com `mvn -q test`, `git -c core.whitespace=cr-at-eol diff --check`, auditoria musical e revisão de código.
+`LicksAuditoriaTest` confere compassos fechando 4/4, notas pertencentes à escala (com as exceções cromáticas documentadas), efeitos (incluindo bend release e ligaduras), durações reais do AlphaTex, bloco único de propriedades por nota e ausência de BPM/proveniência. `LicksJsonTest` garante que os três JSONs são espelho fiel do catálogo e do contrato. `EscalatorControllerTest` cobre seleção por `padrao`/`lick`, modo efetivo, rótulo da tônica e referências. O fluxo termina com `mvn -q test`, `git -c core.whitespace=cr-at-eol diff --check`, auditoria musical e revisão de código.

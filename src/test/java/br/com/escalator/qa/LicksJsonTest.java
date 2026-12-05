@@ -25,7 +25,8 @@ class LicksJsonTest {
     @Test
     void jsonEhEspelhoFielDoCatalogo() throws Exception {
         for (String arquivo : List.of("tabs-kb/json/licks-penta-am-m7.json",
-                "tabs-kb/json/licks-zakk-wylde.json")) {
+                "tabs-kb/json/licks-zakk-wylde.json",
+                "tabs-kb/json/licks-blues-hot-licks.json")) {
             assertEquals(1, ler(arquivo).get("versao").asInt());
         }
         List<JsonNode> licks = lerTodosOsLicks();
@@ -42,6 +43,7 @@ class LicksJsonTest {
             assertEquals(lick.notasFormatadas(), no.get("notasFormatadas").asText());
             assertEquals(lick.nomePadrao(), no.get("nomePadrao").asText());
             assertEquals(lick.referencia(), no.get("referencia").asText());
+            assertEquals(lick.tonica(), no.get("tonica").asText());
             assertEquals(lick.alphaTex(), no.get("alphaTex").asText());
             // System.lineSeparator() varia entre SO; normaliza para comparar o conteudo.
             assertEquals(lick.tablatura().replace("\r\n", "\n"),
@@ -129,10 +131,13 @@ class LicksJsonTest {
         assertEquals("3", convencao.get("modoPentatonicaM7").asText());
         assertEquals("5", convencao.get("modoMenorHarmonica").asText());
         assertEquals("14", convencao.get("modoZakkWylde").asText());
+        assertEquals("15", convencao.get("modoBluesHotLicks").asText());
         assertEquals("14", convencao.get("gruposDoDropdown")
                 .get("grupo-licks-zakk-wylde").asText());
+        assertEquals("15", convencao.get("gruposDoDropdown")
+                .get("grupo-licks-blues-hot-licks").asText());
         for (GeradorDeLicks.Lick lick : GeradorDeLicks.listar()) {
-            assertTrue(lick.titulo().matches("Lick [123]"), lick.id());
+            assertTrue(lick.titulo().matches("Lick (?:[1-9]|10)"), lick.id());
         }
     }
 
@@ -256,7 +261,8 @@ class LicksJsonTest {
     private static List<JsonNode> lerTodosOsLicks() throws Exception {
         List<JsonNode> todos = new java.util.ArrayList<>();
         for (String arquivo : List.of("tabs-kb/json/licks-penta-am-m7.json",
-                "tabs-kb/json/licks-zakk-wylde.json")) {
+                "tabs-kb/json/licks-zakk-wylde.json",
+                "tabs-kb/json/licks-blues-hot-licks.json")) {
             ler(arquivo).get("licks").forEach(todos::add);
         }
         return todos;

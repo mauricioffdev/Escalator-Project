@@ -7,6 +7,26 @@
   "modoPentatonicaM7": "3",
   "modoMenorHarmonica": "5",
   "modoZakkWylde": "14",
+  "modoBluesHotLicks": "15",
+  "grupoBluesHotLicks": {
+    "id": "blues-hot-licks",
+    "modo": "15",
+    "padroes": [49, 50, 51, 52, 53, 54, 55, 56, 57, 58],
+    "tonica": "Em/G",
+    "numeracao": "Lick 1 a Lick 10, na ordem da transcrição",
+    "estrutura": {
+      "blues-hot-lick-1": "3 compassos: dois em semicolcheias com bend de meio tom em E(15), hammer E(15)-E(16) e bends full; fecha em D(14) inteira",
+      "blues-hot-lick-2": "2 compassos: doze colcheias de tercina descendo até G(9) ligado e G(9) inteira no compasso final",
+      "blues-hot-lick-3": "4 compassos com bends, hammer/pull e acorde B(12)+G(12); fecha em E(12) inteira",
+      "blues-hot-lick-4": "2 compassos de slides em tercinas de colcheias e bend full em E(17); fecha em E(15)",
+      "blues-hot-lick-5": "2 compassos abertos em Em com bend de meio tom em G(2), hammer/pull 3-0 e pull 2-0; fecha em D(2)",
+      "blues-hot-lick-6": "2 compassos alternando G, B e E com bend em E(14) e bend full em E(17) com vibrato",
+      "blues-hot-lick-7": "2 compassos com sequência de semicolcheias, acordes B+G descendentes e D(14) final",
+      "blues-hot-lick-8": "2 compassos alternando B e E até B(17) ligado e sustentado com vibrato",
+      "blues-hot-lick-9": "1 compasso com hammer B(12)-B(14), descida até G(9) e bend full em G(11)",
+      "blues-hot-lick-10": "2 compassos alternando bends em G(11), slides e hammer/pull B(15)-B(17)-B(15) até E(15) com vibrato"
+    }
+  },
   "grupoZakkWylde": {
     "id": "zakk-wylde",
     "modo": "14",
@@ -22,7 +42,8 @@
   "gruposDoDropdown": {
     "grupo-licks-penta-m7": "3",
     "grupo-licks-menor-harmonica": "5",
-    "grupo-licks-zakk-wylde": "14"
+    "grupo-licks-zakk-wylde": "14",
+    "grupo-licks-blues-hot-licks": "15"
   },
   "regras": [
     "Cada escala mostra somente os seus licks; nenhum lick aparece em escala diferente.",
@@ -32,6 +53,7 @@
     "A referência textual só existe quando há dica de estilo/execução; nunca registrar proveniência (fonte, faixa, compassos, página ou PDF). Sem dica, referência vazia.",
     "O acompanhamento (sistema inferior) permanece apenas como referência, sem evento tocável.",
     "O grupo Zakk Wylde é separado das escalas: modo 14, valores 46 a 48 e títulos Lick 1 a Lick 3 dentro do grupo.",
+    "O grupo Blues Hot Licks aparece logo abaixo do Zakk Wylde: modo 15, valores 49 a 58 e títulos Lick 1 a Lick 10. A tônica é fixa em Em/G e o lick não transpõe: ao selecionar, o dropdown exibe o tom real (Em) e continua desabilitado.",
     "Ligaduras ascendentes e descendentes são preservadas: h no ASCII e { h } no alphaTex; slide usa s e { sl }. A origem da ligadura é L no ASCII; o destino usa a propriedade t no alphaTex (isTieDestination do alphaTab 1.8.4), que infere a origem pela nota anterior na mesma corda. O prefixo '-' é proibido: -14.4 é lido como casa negativa.",
     "O alphaTex 1.8.4 aceita só um bloco de propriedades por nota: { t h } é válido, mas {t}{h} falha com AT205 (Unrecognized property 'h'). Por isso o emissor junta todas as propriedades da nota num único bloco, separadas por espaço.",
     "As figuras do Lick 1 do grupo Zakk Wylde vêm da notação: quarter na bend de abertura, colcheias nas notas isoladas, tercina de semicolcheias no 12h15h12, 12 colcheias de tercina no sistema 2 e quarter/eighth/eighth/half no sistema 3. A quiáltera é registrada por golpe no JSON e emitida como :16 { tu 3 } ou :8 { tu 3 } no alphaTex.",

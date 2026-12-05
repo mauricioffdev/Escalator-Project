@@ -169,6 +169,7 @@
                             <option value="5" th:selected="${modoSelecionado == '5'}">Menor Harmônica</option>
                             <option value="13" th:selected="${modoSelecionado == '13'}">Menor Melódica</option>
                             <option value="14" th:selected="${modoSelecionado == '14'}">Zakk Wylde (licks)</option>
+                            <option value="15" th:selected="${modoSelecionado == '15'}">Blues Hot Licks</option>
                         </select>
                     </div>
 
@@ -196,6 +197,7 @@
                                 <option th:each="lick : ${licksPentaM7}"
                                         th:value="${lick.padraoOpcao}"
                                         th:text="${lick.titulo}"
+                                        th:attr="data-tonica=${lick.tonica}"
                                         th:selected="${padraoSelecionado == lick.padraoOpcao}"></option>
                             </optgroup>
                             <optgroup id="grupo-modos-gregos" label="Modos gregos (Escala maior)">
@@ -226,6 +228,7 @@
                                 <option th:each="lick : ${licksMenorHarmonica}"
                                         th:value="${lick.padraoOpcao}"
                                         th:text="${lick.titulo}"
+                                        th:attr="data-tonica=${lick.tonica}"
                                         th:selected="${padraoSelecionado == lick.padraoOpcao}"></option>
                             </optgroup>
                             <optgroup id="grupo-menor-melodica" label="Menor Melódica (7 shapes)">
@@ -238,6 +241,14 @@
                                 <option th:each="lick : ${licksZakkWylde}"
                                         th:value="${lick.padraoOpcao}"
                                         th:text="${lick.titulo}"
+                                        th:attr="data-tonica=${lick.tonica}"
+                                        th:selected="${padraoSelecionado == lick.padraoOpcao}"></option>
+                            </optgroup>
+                            <optgroup id="grupo-licks-blues-hot-licks" label="Licks - Blues Hot Licks">
+                                <option th:each="lick : ${licksBluesHotLicks}"
+                                        th:value="${lick.padraoOpcao}"
+                                        th:text="${lick.titulo}"
+                                        th:attr="data-tonica=${lick.tonica}"
                                         th:selected="${padraoSelecionado == lick.padraoOpcao}"></option>
                             </optgroup>
                         </select>
@@ -654,7 +665,8 @@
             menorMelodica: document.getElementById("grupo-menor-melodica"),
             licksPentaM7: document.getElementById("grupo-licks-penta-m7"),
             licksMenorHarmonica: document.getElementById("grupo-licks-menor-harmonica"),
-            licksZakkWylde: document.getElementById("grupo-licks-zakk-wylde")
+            licksZakkWylde: document.getElementById("grupo-licks-zakk-wylde"),
+            licksBluesHotLicks: document.getElementById("grupo-licks-blues-hot-licks")
         };
         if (!Object.values(grupos).some(Boolean)) {
             return;
@@ -671,6 +683,7 @@
         const menorHarmonica = modo === "5";
         const menorMelodica = modo === "13";
         const zakkWylde = modo === "14";
+        const bluesHotLicks = modo === "15";
 
         const visiveis = {
             pentatonica,
@@ -682,7 +695,8 @@
             // Licks acompanham a escala; Zakk Wylde tem grupo e modo exclusivos.
             licksPentaM7: modo === "3",
             licksMenorHarmonica: menorHarmonica,
-            licksZakkWylde: zakkWylde
+            licksZakkWylde: zakkWylde,
+            licksBluesHotLicks: bluesHotLicks
         };
         Object.entries(grupos).forEach(([chave, grupo]) => {
             if (!grupo) {
@@ -713,6 +727,7 @@
             // Na menor melodica as sequencias 1 e 2 continuam validas; quando o
             // padrao vem de outra familia, volta ao primeiro desenho do PDF (35).
             selectPadrao.value = zakkWylde ? "46"
+                : bluesHotLicks ? "49"
                 : menorHarmonica ? "16"
                 : menorMelodica ? "35"
                 : pentatonicaM7 ? "23"
@@ -732,7 +747,7 @@
             return;
         }
 
-        const modoLick = selectModo && selectModo.value === "14";
+        const modoLick = selectModo && (selectModo.value === "14" || selectModo.value === "15");
         const visivel = !modoLick && !lickAtivo();
         let precisaFallback = false;
 
@@ -769,9 +784,27 @@
     function configurarSelecaoLick() {
         configurarOpcoesPadrao(false);
         const selectTonica = document.getElementById("tonica");
-        if (selectTonica) {
-            selectTonica.disabled = lickAtivo();
+        if (!selectTonica) {
+            return;
         }
+        const ativo = lickAtivo();
+        if (ativo) {
+            // O lick tem tom fixo: mostra o tom real e mantem o select travado.
+            const selectPadrao = document.getElementById("padrao");
+            const opcao = selectPadrao && selectPadrao.selectedOptions[0];
+            const tonica = opcao && opcao.dataset.tonica ? opcao.dataset.tonica : "";
+            if (tonica) {
+                // Nos grupos menores o select so tem a tonica (Em), sem o
+                // relativo (Em/G); nas pentatonicas o par completo e valido.
+                const valores = Array.from(selectTonica.options).map(o => o.value);
+                if (valores.includes(tonica)) {
+                    selectTonica.value = tonica;
+                } else if (tonica.includes("/")) {
+                    selectTonica.value = tonica.split("/")[0];
+                }
+            }
+        }
+        selectTonica.disabled = ativo;
     }
 
     document.addEventListener("DOMContentLoaded", () => {

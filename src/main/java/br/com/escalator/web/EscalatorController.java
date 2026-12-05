@@ -68,13 +68,19 @@ public class EscalatorController {
         // Com um lick ativo o modo da URL e o da escala de origem do lick:
         // assim o dropdown mostra somente o grupo correspondente.
         String modoEfetivo = lickEscolhido == null ? modo : lickEscolhido.modo();
+        // Lick tem tonica fixa (nao transpoe): exibe o tom real do lick.
+        if (lickEscolhido != null && lickEscolhido.tonica() != null && !lickEscolhido.tonica().isBlank()) {
+            parTonica = lickEscolhido.tonica();
+        }
         // Nos 7 modos da escala maior a tonica maior vem primeiro (C/Am);
         // nas pentatonicas permanece a menor primeiro (Am/C).
         boolean maiorPrimeiro = MODOS_MAIOR_PRIMEIRO.contains(modoEfetivo);
         // Nas menores harmonica e melodica o dropdown mostra so a tonica menor;
         // a leitura diatonica continua usando uma parente maior propria.
         boolean somenteMenor = GeradorDeLicks.MODO_MENOR_HARMONICA.equals(modoEfetivo)
-                || ModoMenorMelodica.MODO_OPCAO.equals(modoEfetivo);
+                || ModoMenorMelodica.MODO_OPCAO.equals(modoEfetivo)
+                || GeradorDeLicks.MODO_ZAKK_WYLDE.equals(modoEfetivo)
+                || GeradorDeLicks.MODO_BLUES_HOT_LICKS.equals(modoEfetivo);
         List<TonicaOpcao> tonicas = TONICAS.stream()
                 .map(par -> {
                     String[] partes = par.split("/");
@@ -105,6 +111,8 @@ public class EscalatorController {
                 GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_MENOR_HARMONICA));
         model.addAttribute("licksZakkWylde",
                 GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_ZAKK_WYLDE));
+        model.addAttribute("licksBluesHotLicks",
+                GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_BLUES_HOT_LICKS));
         model.addAttribute("lickSelecionado", lickEscolhido == null ? "" : lickEscolhido.id());
 
         if (gerar && lickLegadoInvalido) {
@@ -164,6 +172,11 @@ public class EscalatorController {
         // URL, entra no primeiro lick do grupo em vez de gerar um shape comum.
         if (GeradorDeLicks.MODO_ZAKK_WYLDE.equals(modo)) {
             return GeradorDeLicks.PADRAO_ZW_1;
+        }
+        // O grupo Blues Hot Licks também não é escala de estudo: sem um lick
+        // válido na URL, entra no primeiro lick do grupo.
+        if (GeradorDeLicks.MODO_BLUES_HOT_LICKS.equals(modo)) {
+            return GeradorDeLicks.PADRAO_BHL_1;
         }
         if ("5".equals(modo)
                 && !"1".equals(padrao)
