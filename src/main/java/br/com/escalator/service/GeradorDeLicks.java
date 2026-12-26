@@ -38,6 +38,12 @@ public final class GeradorDeLicks {
     public static final String LICK_BHL_8 = "blues-hot-lick-8";
     public static final String LICK_BHL_9 = "blues-hot-lick-9";
     public static final String LICK_BHL_10 = "blues-hot-lick-10";
+    public static final String LICK_H80_1 = "heavy-80s-lick-1";
+    public static final String LICK_H80_2 = "heavy-80s-lick-2";
+    public static final String LICK_H80_3 = "heavy-80s-lick-3";
+    public static final String LICK_H80_4 = "heavy-80s-lick-4";
+    public static final String LICK_H80_5 = "heavy-80s-lick-5";
+    public static final String LICK_H80_6 = "heavy-80s-lick-6";
 
     /** Valores do seletor Padrão (depois dos 41 padrões já existentes). */
     public static final String PADRAO_FRIGIO_DOMINANTE = "42";
@@ -57,6 +63,12 @@ public final class GeradorDeLicks {
     public static final String PADRAO_BHL_8 = "56";
     public static final String PADRAO_BHL_9 = "57";
     public static final String PADRAO_BHL_10 = "58";
+    public static final String PADRAO_H80_1 = "59";
+    public static final String PADRAO_H80_2 = "60";
+    public static final String PADRAO_H80_3 = "61";
+    public static final String PADRAO_H80_4 = "62";
+    public static final String PADRAO_H80_5 = "63";
+    public static final String PADRAO_H80_6 = "64";
 
     /** Modos de estudo que possuem licks (valor do seletor {@code modo}). */
     public static final String MODO_PENTA_M7 = "3";
@@ -65,6 +77,8 @@ public final class GeradorDeLicks {
     public static final String MODO_ZAKK_WYLDE = "14";
     /** Modo exclusivo do grupo Blues Hot Licks: não é escala de estudo. */
     public static final String MODO_BLUES_HOT_LICKS = "15";
+    /** Modo exclusivo do grupo Heavy 80s: não é escala de estudo. */
+    public static final String MODO_HEAVY_80S = "16";
 
     private static final String TITULO_LICK_1 = "Lick 1";
     private static final String TITULO_LICK_2 = "Lick 2";
@@ -427,6 +441,146 @@ public final class GeradorDeLicks {
     /** Classes usadas no grupo Blues Hot Licks: Em com passagens cromáticas. */
     private static final String NOTAS_BLUES_HOT_LICKS = "[E, F#, G, A, A#, B, D]";
 
+    // ---------------------------------------------------------------------
+    // Heavy 80s - seis licks em Em, lidos da tablatura e da partitura
+    // ---------------------------------------------------------------------
+
+    /**
+     * Lick 1: dois compassos. O primeiro alterna B15/E12 com pull-offs em E15,
+     * E17 e B15 passando pela blue note G15; o segundo repete o motivo em B/G e
+     * fecha em B15 com bend full e vibrato (mínima).
+     */
+    private static final List<Compasso> COMPASSOS_H80_1 = List.of(
+            new Compasso(1, ":16", null, List.of(
+                    g(1, n(2, 15)), g(1, n(1, 12)), g(1, pull(1, 15)), g(1, n(1, 12)),
+                    g(1, pull(1, 17)), g(1, n(1, 12)), g(1, pull(1, 15)), g(1, n(1, 12)),
+                    g(1, n(2, 15)), g(1, n(1, 12)), g(1, pull(2, 15)), g(1, n(2, 12)),
+                    g(1, n(3, 15)), g(1, n(2, 12)), g(1, pull(2, 15)), g(1, n(2, 12)))),
+            new Compasso(2, ":16", null, List.of(
+                    g(1, n(3, 15)), g(1, n(2, 12)), g(1, pull(2, 15)), g(1, n(2, 12)),
+                    g(1, pull(2, 15)), g(1, n(2, 12)), g(1, n(3, 15)), g(1, n(2, 12)),
+                    g(8, vibrato(bend(2, 15)))))
+    );
+
+    /**
+     * Lick 2: três compassos. Descida em semicolcheias com pull-offs pela
+     * pentatônica de Em até A14 (colcheia), pausa de repouso em G12 (mínima com
+     * vibrato) e fechamento em D14 (semibreve com vibrato).
+     */
+    private static final List<Compasso> COMPASSOS_H80_2 = List.of(
+            new Compasso(1, ":16", null, List.of(
+                    g(1, n(2, 15)), g(1, n(1, 12)), g(1, pull(1, 15)), g(1, n(1, 12)),
+                    g(1, n(2, 15)), g(1, n(1, 12)), g(1, pull(2, 15)), g(1, n(2, 12)),
+                    g(1, n(3, 14)), g(1, n(2, 12)), g(1, pull(2, 15)), g(1, n(2, 12)),
+                    g(1, n(3, 14)), g(1, n(2, 12)), g(1, pull(3, 14)), g(1, n(3, 12)))),
+            new Compasso(2, ":16", null, List.of(
+                    g(1, pull(3, 14)), g(1, n(3, 12)), g(1, n(4, 14)), g(1, n(3, 12)),
+                    g(1, pull(4, 14)), g(1, n(4, 12)), g(2, n(5, 14)),
+                    g(8, vibrato(n(3, 12))))),
+            new Compasso(3, ":16", null, List.of(
+                    g(16, vibrato(n(4, 14)))))
+    );
+
+    /**
+     * Lick 3: dois compassos. O primeiro desce por E17/15/14-12 e B15-12; o
+     * segundo sobe cromaticamente o motivo (15-12-14, 16-13-15, 17-14-16) e
+     * fecha em E17 com bend full e vibrato (semínima).
+     */
+    private static final List<Compasso> COMPASSOS_H80_3 = List.of(
+            new Compasso(1, ":16", null, List.of(
+                    g(1, n(2, 15)), g(1, n(1, 12)), g(1, pull(1, 17)), g(1, n(1, 12)),
+                    g(1, pull(1, 15)), g(1, n(1, 12)), g(1, pull(1, 14)), g(1, n(1, 12)),
+                    g(1, n(2, 15)), g(1, n(1, 12)), g(1, pull(2, 15)), g(1, n(2, 12)),
+                    g(1, n(3, 14)), g(1, n(2, 12)), g(1, pull(2, 15)), g(1, n(2, 12)))),
+            new Compasso(2, ":16", null, List.of(
+                    g(1, pull(2, 15)), g(1, n(2, 12)), g(1, n(3, 14)), g(1, n(2, 12)),
+                    g(1, pull(2, 16)), g(1, n(2, 13)), g(1, n(3, 15)), g(1, n(2, 13)),
+                    g(1, pull(2, 17)), g(1, n(2, 14)), g(1, n(3, 16)), g(1, n(2, 14)),
+                    g(4, vibrato(bend(1, 17)))))
+    );
+
+    /**
+     * Lick 4: quatro compassos. O primeiro repete quatro vezes bend full em
+     * colcheia seguido de tercina de semicolcheias; o segundo e o terceiro
+     * descem e sobem em semicolcheias com hammer/pull; o quarto sustenta B15
+     * com bend full e vibrato (semibreve).
+     */
+    private static final List<Compasso> COMPASSOS_H80_4 = List.of(
+            new Compasso(1, ":16", null, List.of(
+                    g(2, bend(2, 15)), t16(n(1, 12)), t16(pull(2, 15)), t16(n(2, 12)),
+                    g(2, bend(3, 14)), t16(n(2, 12)), t16(pull(2, 15)), t16(n(2, 12)),
+                    g(2, bend(3, 14)), t16(n(2, 12)), t16(pull(2, 15)), t16(n(2, 12)),
+                    g(2, bend(3, 14)), t16(n(2, 12)), t16(pull(2, 15)), t16(n(2, 12)))),
+            new Compasso(2, ":16", null, List.of(
+                    g(1, pull(1, 15)), g(1, n(1, 12)), g(1, n(2, 15)), g(1, n(1, 12)),
+                    g(1, pull(2, 15)), g(1, hammer(2, 12)), g(1, pull(2, 15)), g(1, n(2, 12)),
+                    g(1, n(3, 14)), g(1, n(2, 12)), g(1, pull(3, 14)), g(1, n(3, 12)),
+                    g(1, hammer(3, 14)), g(1, pull(3, 15)), g(1, pull(3, 14)), g(1, n(3, 12)))),
+            new Compasso(3, ":16", null, List.of(
+                    g(1, n(4, 14)), g(1, n(3, 12)), g(1, pull(4, 14)), g(1, n(4, 12)),
+                    g(1, n(5, 14)), g(1, hammer(4, 12)), g(1, n(4, 14)), g(1, n(3, 12)),
+                    g(1, pull(4, 14)), g(1, n(4, 12)), g(1, pull(3, 14)), g(1, n(3, 12)),
+                    g(1, n(4, 14)), g(1, hammer(3, 12)), g(1, n(3, 14)), g(1, n(2, 12)))),
+            new Compasso(4, ":16", null, List.of(
+                    g(16, vibrato(bend(2, 15)))))
+    );
+
+    /**
+     * Lick 5: quatro compassos. Padrão repetitivo em semicolcheias na casa 10
+     * e depois na casa 12; descida em pull-offs duplos 17-15-12 e G15-14-12;
+     * fecha em D14 (semibreve com vibrato).
+     */
+    private static final List<Compasso> COMPASSOS_H80_5 = List.of(
+            new Compasso(1, ":16", null, List.of(
+                    g(1, n(2, 12)), g(1, n(1, 10)), g(1, pull(1, 15)), g(1, n(1, 10)),
+                    g(1, n(2, 12)), g(1, n(1, 10)), g(1, pull(1, 15)), g(1, n(1, 10)),
+                    g(1, pull(1, 15)), g(1, n(1, 10)), g(1, n(2, 12)), g(1, n(1, 10)),
+                    g(1, pull(1, 15)), g(1, n(1, 10)), g(1, pull(1, 15)), g(1, n(1, 10)))),
+            new Compasso(2, ":16", null, List.of(
+                    g(1, n(2, 15)), g(1, n(1, 12)), g(1, pull(1, 17)), g(1, n(1, 12)),
+                    g(1, n(2, 15)), g(1, n(1, 12)), g(1, pull(1, 17)), g(1, n(1, 12)),
+                    g(1, pull(1, 17)), g(1, n(1, 12)), g(1, n(2, 15)), g(1, n(1, 12)),
+                    g(1, pull(1, 17)), g(1, n(1, 12)), g(1, pull(1, 17)), g(1, n(1, 12)))),
+            new Compasso(3, ":16", null, List.of(
+                    g(1, pull(1, 17)), g(1, pull(1, 15)), g(1, n(1, 12)), g(1, n(2, 15)),
+                    g(1, n(1, 12)), g(1, pull(1, 17)), g(1, pull(1, 15)), g(1, n(1, 12)),
+                    g(1, pull(1, 17)), g(1, pull(1, 15)), g(1, n(1, 12)), g(1, n(3, 15)),
+                    g(1, n(2, 12)), g(1, pull(3, 15)), g(1, pull(3, 14)), g(1, n(3, 12)))),
+            new Compasso(4, ":16", null, List.of(
+                    g(16, vibrato(n(4, 14)))))
+    );
+
+    /**
+     * Lick 6: cinco compassos. Abre em anacruse após pausa de mínima pontuada
+     * (B17, E15); desce em semicolcheias por E e B até a casa 7, sustenta B10
+     * e faz bend full; no quarto compasso traz bend-release de meio tom em B10,
+     * ligaduras em G9-7 e tercina final D9-7-A10; fecha em A7 com vibrato.
+     */
+    private static final List<Compasso> COMPASSOS_H80_6 = List.of(
+            new Compasso(1, ":16", null, List.of(
+                    g(12),
+                    g(2, n(2, 17)), g(2, n(1, 15)))),
+            new Compasso(2, ":16", null, List.of(
+                    g(1, n(1, 17)), g(1, n(1, 18)), g(1, n(1, 17)), g(1, n(1, 15)),
+                    g(1, n(1, 17)), g(1, n(1, 15)), g(1, n(2, 17)), g(1, n(2, 15)),
+                    g(1, n(1, 15)), g(1, n(1, 12)), g(1, n(2, 15)), g(1, n(2, 12)),
+                    g(1, n(1, 12)), g(1, n(1, 10)), g(1, n(2, 12)), g(1, n(2, 10)))),
+            new Compasso(3, ":16", null, List.of(
+                    g(1, n(1, 10)), g(1, n(1, 7)), g(1, n(2, 10)), g(1, n(2, 8)),
+                    g(8, n(2, 10)),
+                    g(4, bend(2, 10)))),
+            new Compasso(4, ":16", null, List.of(
+                    g(2, bend(2, 10, 0, 2, 2, 0)), g(1, n(2, 8)), g(1, n(3, 9)),
+                    g(1, pull(2, 10)), g(1, n(2, 8)), g(1, n(3, 9)), g(1, n(2, 8)),
+                    g(1, pull(3, 9)), g(1, hammer(3, 7)), g(1, pull(3, 9)), g(1, n(3, 7)),
+                    g(1, n(4, 9)), g(1, n(3, 7)), t16(pull(4, 9)), t16(n(4, 7)), t16(n(5, 10)))),
+            new Compasso(5, ":16", null, List.of(
+                    g(16, vibrato(n(5, 7)))))
+    );
+
+    /** Classes usadas no grupo Heavy 80s: Em com blue note e passagens cromáticas. */
+    private static final String NOTAS_HEAVY_80S = "[E, F#, G, A, A#, B, C, D]";
+
     /** Classes tocadas nos três licks: pentatônica de Em mais A#, com tônica E. */
     private static final String NOTAS_ZAKK_WYLDE = "[E, F#, G, A, A#, B, D]";
 
@@ -581,11 +735,66 @@ public final class GeradorDeLicks {
             "", "Em/G"
     );
 
+    private static final Lick H80_1 = new Lick(
+            LICK_H80_1, PADRAO_H80_1, MODO_HEAVY_80S,
+            TITULO_LICK_1, NOTAS_HEAVY_80S,
+            "Lick 1 - Heavy 80s",
+            construirTablaturaPenta(COMPASSOS_H80_1),
+            construirAlphaTexPenta(TITULO_LICK_1, COMPASSOS_H80_1),
+            "", "Em/G"
+    );
+
+    private static final Lick H80_2 = new Lick(
+            LICK_H80_2, PADRAO_H80_2, MODO_HEAVY_80S,
+            TITULO_LICK_2, NOTAS_HEAVY_80S,
+            "Lick 2 - Heavy 80s",
+            construirTablaturaPenta(COMPASSOS_H80_2),
+            construirAlphaTexPenta(TITULO_LICK_2, COMPASSOS_H80_2),
+            "", "Em/G"
+    );
+
+    private static final Lick H80_3 = new Lick(
+            LICK_H80_3, PADRAO_H80_3, MODO_HEAVY_80S,
+            TITULO_LICK_3, NOTAS_HEAVY_80S,
+            "Lick 3 - Heavy 80s",
+            construirTablaturaPenta(COMPASSOS_H80_3),
+            construirAlphaTexPenta(TITULO_LICK_3, COMPASSOS_H80_3),
+            "", "Em/G"
+    );
+
+    private static final Lick H80_4 = new Lick(
+            LICK_H80_4, PADRAO_H80_4, MODO_HEAVY_80S,
+            TITULO_LICK_4, NOTAS_HEAVY_80S,
+            "Lick 4 - Heavy 80s",
+            construirTablaturaPenta(COMPASSOS_H80_4),
+            construirAlphaTexPenta(TITULO_LICK_4, COMPASSOS_H80_4),
+            "", "Em/G"
+    );
+
+    private static final Lick H80_5 = new Lick(
+            LICK_H80_5, PADRAO_H80_5, MODO_HEAVY_80S,
+            TITULO_LICK_5, NOTAS_HEAVY_80S,
+            "Lick 5 - Heavy 80s",
+            construirTablaturaPenta(COMPASSOS_H80_5),
+            construirAlphaTexPenta(TITULO_LICK_5, COMPASSOS_H80_5),
+            "", "Em/G"
+    );
+
+    private static final Lick H80_6 = new Lick(
+            LICK_H80_6, PADRAO_H80_6, MODO_HEAVY_80S,
+            TITULO_LICK_6, NOTAS_HEAVY_80S,
+            "Lick 6 - Heavy 80s",
+            construirTablaturaPenta(COMPASSOS_H80_6),
+            construirAlphaTexPenta(TITULO_LICK_6, COMPASSOS_H80_6),
+            "", "Em/G"
+    );
+
     private static final List<Lick> LICKS = List.of(
             FRIGIO_DOMINANTE, PENTA_BLUESY, PENTA_ZW, PENTA_03,
             ZW_1, ZW_2, ZW_3,
             BHL_1, BHL_2, BHL_3, BHL_4, BHL_5,
-            BHL_6, BHL_7, BHL_8, BHL_9, BHL_10
+            BHL_6, BHL_7, BHL_8, BHL_9, BHL_10,
+            H80_1, H80_2, H80_3, H80_4, H80_5, H80_6
     );
 
     private static final Map<String, Lick> POR_ID = Map.ofEntries(
@@ -605,7 +814,13 @@ public final class GeradorDeLicks {
             Map.entry(LICK_BHL_7, BHL_7),
             Map.entry(LICK_BHL_8, BHL_8),
             Map.entry(LICK_BHL_9, BHL_9),
-            Map.entry(LICK_BHL_10, BHL_10)
+            Map.entry(LICK_BHL_10, BHL_10),
+            Map.entry(LICK_H80_1, H80_1),
+            Map.entry(LICK_H80_2, H80_2),
+            Map.entry(LICK_H80_3, H80_3),
+            Map.entry(LICK_H80_4, H80_4),
+            Map.entry(LICK_H80_5, H80_5),
+            Map.entry(LICK_H80_6, H80_6)
     );
 
     private static final Map<String, Lick> POR_PADRAO = Map.ofEntries(
@@ -625,7 +840,13 @@ public final class GeradorDeLicks {
             Map.entry(PADRAO_BHL_7, BHL_7),
             Map.entry(PADRAO_BHL_8, BHL_8),
             Map.entry(PADRAO_BHL_9, BHL_9),
-            Map.entry(PADRAO_BHL_10, BHL_10)
+            Map.entry(PADRAO_BHL_10, BHL_10),
+            Map.entry(PADRAO_H80_1, H80_1),
+            Map.entry(PADRAO_H80_2, H80_2),
+            Map.entry(PADRAO_H80_3, H80_3),
+            Map.entry(PADRAO_H80_4, H80_4),
+            Map.entry(PADRAO_H80_5, H80_5),
+            Map.entry(PADRAO_H80_6, H80_6)
     );
 
     private GeradorDeLicks() {
@@ -724,6 +945,12 @@ public final class GeradorDeLicks {
             case LICK_BHL_8 -> COMPASSOS_BHL_8;
             case LICK_BHL_9 -> COMPASSOS_BHL_9;
             case LICK_BHL_10 -> COMPASSOS_BHL_10;
+            case LICK_H80_1 -> COMPASSOS_H80_1;
+            case LICK_H80_2 -> COMPASSOS_H80_2;
+            case LICK_H80_3 -> COMPASSOS_H80_3;
+            case LICK_H80_4 -> COMPASSOS_H80_4;
+            case LICK_H80_5 -> COMPASSOS_H80_5;
+            case LICK_H80_6 -> COMPASSOS_H80_6;
             default -> throw new IllegalArgumentException("Lick desconhecido: " + lickId);
         };
         return compassos.stream()
@@ -734,7 +961,7 @@ public final class GeradorDeLicks {
                                                 n.bendFull(), n.vibrato(), n.pullOff(),
                                                 n.hammerOn(), n.slide(), n.tie(),
                                                 n.tieDestino(), n.bendPontos()))
-                                        .toList(), g.tuplet(), mesmaDuracao(g.unidades(), 6.0), g.parens()))
+                                        .toList(), g.tuplet(), ehPontuada(g.unidades()), g.parens()))
                                 .toList()))
                 .toList();
     }
@@ -742,7 +969,7 @@ public final class GeradorDeLicks {
     private static GolpeDados golpeDe(NotaLick nota, double unidades, String tuplet) {
         return new GolpeDados(unidades,
                 List.of(new NotaDados(nota.corda(), nota.traste(), false, nota.vibrato(),
-                        false, false, false, false, false, List.of())), tuplet, mesmaDuracao(unidades, 6.0));
+                        false, false, false, false, false, List.of())), tuplet, ehPontuada(unidades));
     }
 
     /**
@@ -1005,8 +1232,8 @@ public final class GeradorDeLicks {
                 if (golpe.parens()) {
                     tex.append(") } ");
                 }
-                if (mesmaDuracao(golpe.unidades(), 6.0)) {
-                    // Propriedade de beat: `17.1 { d }` = quarto pontuado (6 unidades).
+                if (ehPontuada(golpe.unidades())) {
+                    // Propriedade de beat: `{ d }` = duração pontuada (6 = quarto, 12 = mínima).
                     tex.append("{ d } ");
                 }
             }
@@ -1017,6 +1244,11 @@ public final class GeradorDeLicks {
 
     private static boolean mesmaDuracao(Double atual, double proxima) {
         return atual != null && Math.abs(atual - proxima) < 0.0001;
+    }
+
+    /** Durações pontuadas: 6 unidades (quarto pontuado) e 12 unidades (mínima pontuada). */
+    private static boolean ehPontuada(double unidades) {
+        return mesmaDuracao(unidades, 6.0) || mesmaDuracao(unidades, 12.0);
     }
 
     /** Unidades de uma colcheia (4/3) ou semicolcheia (2/3) de tercina 3:2. */
@@ -1048,7 +1280,8 @@ public final class GeradorDeLicks {
         if (Math.abs(unidades - 16.0) < 0.0001) {
             return ":1";
         }
-        if (Math.abs(unidades - 8.0) < 0.0001) {
+        if (Math.abs(unidades - 12.0) < 0.0001 || Math.abs(unidades - 8.0) < 0.0001) {
+            // 12 unidades = mínima pontuada; o ponto vem de `ehPontuada`.
             return ":2";
         }
         if (Math.abs(unidades - 6.0) < 0.0001 || Math.abs(unidades - 4.0) < 0.0001) {

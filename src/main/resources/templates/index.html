@@ -158,7 +158,7 @@
                         </div>
                         <div class="usage-tip-item">
                             <strong>2. Licks e Tônica Fixa</strong>
-                            <p>Os licks aparecem dentro do seletor <em>Padrão</em> conforme o modo escolhido (incluindo <em>Zakk Wylde</em> e <em>Blues Hot Licks</em>), preservando a digitação original.</p>
+                            <p>Os licks aparecem dentro do seletor <em>Padrão</em> conforme o modo escolhido, preservando a digitação original.</p>
                         </div>
                         <div class="usage-tip-item">
                             <strong>3. Player, BPM e Metrônomo</strong>
@@ -195,6 +195,7 @@
                             <option value="13" th:selected="${modoSelecionado == '13'}">Menor Melódica</option>
                             <option value="14" th:selected="${modoSelecionado == '14'}">Zakk Wylde (licks)</option>
                             <option value="15" th:selected="${modoSelecionado == '15'}">Blues Hot Licks</option>
+                            <option value="16" th:selected="${modoSelecionado == '16'}">Licks Heavy 80s</option>
                         </select>
                     </div>
 
@@ -271,6 +272,13 @@
                             </optgroup>
                             <optgroup id="grupo-licks-blues-hot-licks" label="Licks - Blues Hot Licks">
                                 <option th:each="lick : ${licksBluesHotLicks}"
+                                        th:value="${lick.padraoOpcao}"
+                                        th:text="${lick.titulo}"
+                                        th:attr="data-tonica=${lick.tonica}"
+                                        th:selected="${padraoSelecionado == lick.padraoOpcao}"></option>
+                            </optgroup>
+                            <optgroup id="grupo-licks-heavy-80s" label="Licks - Heavy 80s">
+                                <option th:each="lick : ${licksHeavy80s}"
                                         th:value="${lick.padraoOpcao}"
                                         th:text="${lick.titulo}"
                                         th:attr="data-tonica=${lick.tonica}"
@@ -415,12 +423,12 @@
                     scale: window.tabScale || 1.25,
                     justifyLastSystem: true,
                     resources: {
-                        mainGlyphColor: "#e8f1fa",
-                        secondaryGlyphColor: "#7e93a6",
-                        scoreInfoColor: "#8fb0c9",
-                        staffLineColor: "#3d4f61",
-                        barSeparatorColor: "#3d4f61",
-                        barNumberColor: "#8fb0c9"
+                        mainGlyphColor: "#ffffff",
+                        secondaryGlyphColor: "#9eb3c7",
+                        scoreInfoColor: "#a8c5db",
+                        staffLineColor: "#859bb0",
+                        barSeparatorColor: "#9bb0c4",
+                        barNumberColor: "#a8c5db"
                     }
                 },
                 player: {
@@ -699,7 +707,8 @@
             licksPentaM7: document.getElementById("grupo-licks-penta-m7"),
             licksMenorHarmonica: document.getElementById("grupo-licks-menor-harmonica"),
             licksZakkWylde: document.getElementById("grupo-licks-zakk-wylde"),
-            licksBluesHotLicks: document.getElementById("grupo-licks-blues-hot-licks")
+            licksBluesHotLicks: document.getElementById("grupo-licks-blues-hot-licks"),
+            licksHeavy80s: document.getElementById("grupo-licks-heavy-80s")
         };
         if (!Object.values(grupos).some(Boolean)) {
             return;
@@ -717,6 +726,7 @@
         const menorMelodica = modo === "13";
         const zakkWylde = modo === "14";
         const bluesHotLicks = modo === "15";
+        const heavy80s = modo === "16";
 
         const visiveis = {
             pentatonica,
@@ -729,7 +739,8 @@
             licksPentaM7: modo === "3",
             licksMenorHarmonica: menorHarmonica,
             licksZakkWylde: zakkWylde,
-            licksBluesHotLicks: bluesHotLicks
+            licksBluesHotLicks: bluesHotLicks,
+            licksHeavy80s: heavy80s
         };
         Object.entries(grupos).forEach(([chave, grupo]) => {
             if (!grupo) {
@@ -761,6 +772,7 @@
             // padrao vem de outra familia, volta ao primeiro desenho do PDF (35).
             selectPadrao.value = zakkWylde ? "46"
                 : bluesHotLicks ? "49"
+                : heavy80s ? "59"
                 : menorHarmonica ? "16"
                 : menorMelodica ? "35"
                 : pentatonicaM7 ? "23"
@@ -780,7 +792,8 @@
             return;
         }
 
-        const modoLick = selectModo && (selectModo.value === "14" || selectModo.value === "15");
+        const modoLick = selectModo
+            && (selectModo.value === "14" || selectModo.value === "15" || selectModo.value === "16");
         const visivel = !modoLick && !lickAtivo();
         let precisaFallback = false;
 

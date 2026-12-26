@@ -8,6 +8,22 @@
   "modoMenorHarmonica": "5",
   "modoZakkWylde": "14",
   "modoBluesHotLicks": "15",
+  "modoHeavy80s": "16",
+  "grupoHeavy80s": {
+    "id": "heavy-80s",
+    "modo": "16",
+    "padroes": [59, 60, 61, 62, 63, 64],
+    "tonica": "Em/G",
+    "numeracao": "Lick 1 a Lick 6, na ordem da transcrição",
+    "estrutura": {
+      "heavy-80s-lick-1": "2 compassos: semicolcheias com pull-offs em E(15/17)-12 e B(15)-12 passando por G(15); fecha em B(15) mínima com bend full e vibrato",
+      "heavy-80s-lick-2": "3 compassos: descida em semicolcheias com pull-offs até A(14) em colcheia, G(12) mínima com vibrato e D(14) inteira com vibrato",
+      "heavy-80s-lick-3": "2 compassos: descida em E(17/15/14)-12 e subida cromática em B/G fechando em E(17) semínima com bend full e vibrato",
+      "heavy-80s-lick-4": "4 compassos: 4 blocos de bend full em colcheia + tercina de semicolcheias, descida/subida com hammer/pull e B(15) inteira com bend full e vibrato",
+      "heavy-80s-lick-5": "4 compassos: padrão repetitivo em casa 10 e casa 12, pull-offs duplos 17-15-12 e G(15)-14-12; fecha em D(14) inteira com vibrato",
+      "heavy-80s-lick-6": "5 compassos: pausa de mínima pontuada com anacruse B(17)-E(15), descida em semicolcheias, B(10) sustentada com bend full, bend-release 1/2, tercina final e A(7) inteira com vibrato"
+    }
+  },
   "grupoBluesHotLicks": {
     "id": "blues-hot-licks",
     "modo": "15",
@@ -43,7 +59,8 @@
     "grupo-licks-penta-m7": "3",
     "grupo-licks-menor-harmonica": "5",
     "grupo-licks-zakk-wylde": "14",
-    "grupo-licks-blues-hot-licks": "15"
+    "grupo-licks-blues-hot-licks": "15",
+    "grupo-licks-heavy-80s": "16"
   },
   "regras": [
     "Cada escala mostra somente os seus licks; nenhum lick aparece em escala diferente.",
@@ -54,6 +71,7 @@
     "O acompanhamento (sistema inferior) permanece apenas como referência, sem evento tocável.",
     "O grupo Zakk Wylde é separado das escalas: modo 14, valores 46 a 48 e títulos Lick 1 a Lick 3 dentro do grupo.",
     "O grupo Blues Hot Licks aparece logo abaixo do Zakk Wylde: modo 15, valores 49 a 58 e títulos Lick 1 a Lick 10. A tônica é fixa em Em/G e o lick não transpõe: ao selecionar, o dropdown exibe o tom real (Em) e continua desabilitado.",
+    "O grupo Heavy 80s aparece logo abaixo do Blues Hot Licks: modo 16, valores 59 a 64 e títulos Lick 1 a Lick 6. A tônica é fixa em Em/G e o lick não transpõe: ao selecionar, o dropdown exibe o tom real (Em) e continua desabilitado.",
     "Ligaduras ascendentes e descendentes são preservadas: h no ASCII e { h } no alphaTex; slide usa s e { sl }. A origem da ligadura é L no ASCII; o destino usa a propriedade t no alphaTex (isTieDestination do alphaTab 1.8.4), que infere a origem pela nota anterior na mesma corda. O prefixo '-' é proibido: -14.4 é lido como casa negativa.",
     "O alphaTex 1.8.4 aceita só um bloco de propriedades por nota: { t h } é válido, mas {t}{h} falha com AT205 (Unrecognized property 'h'). Por isso o emissor junta todas as propriedades da nota num único bloco, separadas por espaço.",
     "As figuras do Lick 1 do grupo Zakk Wylde vêm da notação: quarter na bend de abertura, colcheias nas notas isoladas, tercina de semicolcheias no 12h15h12, 12 colcheias de tercina no sistema 2 e quarter/eighth/eighth/half no sistema 3. A quiáltera é registrada por golpe no JSON e emitida como :16 { tu 3 } ou :8 { tu 3 } no alphaTex.",

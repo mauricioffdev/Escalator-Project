@@ -80,7 +80,8 @@ public class EscalatorController {
         boolean somenteMenor = GeradorDeLicks.MODO_MENOR_HARMONICA.equals(modoEfetivo)
                 || ModoMenorMelodica.MODO_OPCAO.equals(modoEfetivo)
                 || GeradorDeLicks.MODO_ZAKK_WYLDE.equals(modoEfetivo)
-                || GeradorDeLicks.MODO_BLUES_HOT_LICKS.equals(modoEfetivo);
+                || GeradorDeLicks.MODO_BLUES_HOT_LICKS.equals(modoEfetivo)
+                || GeradorDeLicks.MODO_HEAVY_80S.equals(modoEfetivo);
         List<TonicaOpcao> tonicas = TONICAS.stream()
                 .map(par -> {
                     String[] partes = par.split("/");
@@ -113,6 +114,8 @@ public class EscalatorController {
                 GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_ZAKK_WYLDE));
         model.addAttribute("licksBluesHotLicks",
                 GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_BLUES_HOT_LICKS));
+        model.addAttribute("licksHeavy80s",
+                GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_HEAVY_80S));
         model.addAttribute("lickSelecionado", lickEscolhido == null ? "" : lickEscolhido.id());
 
         if (gerar && lickLegadoInvalido) {
@@ -177,6 +180,11 @@ public class EscalatorController {
         // válido na URL, entra no primeiro lick do grupo.
         if (GeradorDeLicks.MODO_BLUES_HOT_LICKS.equals(modo)) {
             return GeradorDeLicks.PADRAO_BHL_1;
+        }
+        // O grupo Heavy 80s também não é escala de estudo: sem um lick válido
+        // na URL, entra no primeiro lick do grupo.
+        if (GeradorDeLicks.MODO_HEAVY_80S.equals(modo)) {
+            return GeradorDeLicks.PADRAO_H80_1;
         }
         if ("5".equals(modo)
                 && !"1".equals(padrao)

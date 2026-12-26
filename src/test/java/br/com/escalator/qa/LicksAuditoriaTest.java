@@ -48,6 +48,7 @@ class LicksAuditoriaTest {
         assertEquals(3, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_PENTA_M7).size());
         assertEquals(3, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_ZAKK_WYLDE).size());
         assertEquals(10, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_BLUES_HOT_LICKS).size());
+        assertEquals(6, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_HEAVY_80S).size());
         assertEquals(GeradorDeLicks.MODO_MENOR_HARMONICA,
                 GeradorDeLicks.buscar(GeradorDeLicks.LICK_FRIGIO_DOMINANTE).modo());
         for (String id : List.of(GeradorDeLicks.LICK_PENTA_BLUESY,
@@ -68,6 +69,15 @@ class LicksAuditoriaTest {
                 GeradorDeLicks.LICK_BHL_7, GeradorDeLicks.LICK_BHL_8,
                 GeradorDeLicks.LICK_BHL_9, GeradorDeLicks.LICK_BHL_10)) {
             assertEquals(GeradorDeLicks.MODO_BLUES_HOT_LICKS, GeradorDeLicks.buscar(id).modo());
+            assertEquals("", GeradorDeLicks.buscar(id).referencia());
+            assertEquals("Em/G", GeradorDeLicks.buscar(id).tonica());
+            assertTrue(GeradorDeLicks.buscar(id).notasFormatadas().startsWith("[E,"),
+                    id + " deve exibir a tonica E no braco");
+        }
+        for (String id : List.of(GeradorDeLicks.LICK_H80_1, GeradorDeLicks.LICK_H80_2,
+                GeradorDeLicks.LICK_H80_3, GeradorDeLicks.LICK_H80_4,
+                GeradorDeLicks.LICK_H80_5, GeradorDeLicks.LICK_H80_6)) {
+            assertEquals(GeradorDeLicks.MODO_HEAVY_80S, GeradorDeLicks.buscar(id).modo());
             assertEquals("", GeradorDeLicks.buscar(id).referencia());
             assertEquals("Em/G", GeradorDeLicks.buscar(id).tonica());
             assertTrue(GeradorDeLicks.buscar(id).notasFormatadas().startsWith("[E,"),
@@ -387,11 +397,50 @@ class LicksAuditoriaTest {
     }
 
     @Test
+    void efeitosDoGrupoHeavy80sSaoOsDoPdf() {
+        GeradorDeLicks.Lick h1 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_H80_1);
+        assertEquals(2, GeradorDeLicks.compassosDe(h1.id()).size());
+        assertTrue(h1.alphaTex().contains(":2 15.2{ b (0 4) v }"));
+        assertTrue(h1.alphaTex().contains("17.1{ h } 12.1"));
+
+        GeradorDeLicks.Lick h2 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_H80_2);
+        assertEquals(3, GeradorDeLicks.compassosDe(h2.id()).size());
+        assertTrue(h2.alphaTex().contains(":8 14.5 :2 12.3{ v }"));
+        assertTrue(h2.alphaTex().contains(":1 14.4{ v }"));
+
+        GeradorDeLicks.Lick h3 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_H80_3);
+        assertEquals(2, GeradorDeLicks.compassosDe(h3.id()).size());
+        assertTrue(h3.alphaTex().contains("16.2{ h } 13.2 15.3 13.2 17.2{ h } 14.2 16.3 14.2"));
+        assertTrue(h3.alphaTex().contains(":4 17.1{ b (0 4) v }"));
+
+        GeradorDeLicks.Lick h4 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_H80_4);
+        assertEquals(4, GeradorDeLicks.compassosDe(h4.id()).size());
+        assertEquals(4, contar(h4.alphaTex(), ":16 { tu 3 }"));
+        assertTrue(h4.alphaTex().contains(":1 15.2{ b (0 4) v }"));
+
+        GeradorDeLicks.Lick h5 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_H80_5);
+        assertEquals(4, GeradorDeLicks.compassosDe(h5.id()).size());
+        assertTrue(h5.alphaTex().contains("17.1{ h } 15.1{ h } 12.1"));
+        assertTrue(h5.alphaTex().contains(":1 14.4{ v }"));
+
+        GeradorDeLicks.Lick h6 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_H80_6);
+        List<GeradorDeLicks.CompassoDados> compassosH6 = GeradorDeLicks.compassosDe(h6.id());
+        assertEquals(5, compassosH6.size());
+        assertTrue(compassosH6.get(0).golpes().get(0).notas().isEmpty(),
+                "Lick 6 abre com pausa de mínima pontuada");
+        assertTrue(compassosH6.get(0).golpes().get(0).ponto());
+        assertTrue(h6.alphaTex().contains(":2 r { d } :8 17.2 15.1"));
+        assertTrue(h6.alphaTex().contains(":8 10.2{ b (0 2 2 0) }"));
+        assertTrue(h6.alphaTex().contains(":16 { tu 3 } 9.4{ h } 7.4 10.5"));
+        assertTrue(h6.alphaTex().contains(":1 7.5{ v }"));
+    }
+
+    @Test
     void valoresDoDropdownSaoUnicosENaoColidemComPadroesExistentes() {
         List<String> valores = GeradorDeLicks.listar().stream()
                 .map(GeradorDeLicks.Lick::padraoOpcao)
                 .toList();
-        assertEquals(17, valores.stream().distinct().count());
+        assertEquals(23, valores.stream().distinct().count());
 
         Set<String> existentes = new HashSet<>();
         Arrays.stream(br.com.escalator.service.ModoMaior.values())

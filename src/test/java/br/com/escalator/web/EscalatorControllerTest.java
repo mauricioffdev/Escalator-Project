@@ -168,15 +168,19 @@ class EscalatorControllerTest {
     @Test
     void licksSaoSelecionaveisPeloValorDoDropdownPadrao() {
         List<String> padroes = List.of("42", "43", "44", "45", "46", "47", "48",
-                "49", "50", "51", "52", "53", "54", "55", "56", "57", "58");
+                "49", "50", "51", "52", "53", "54", "55", "56", "57", "58",
+                "59", "60", "61", "62", "63", "64");
         List<String> modos = List.of("5", "3", "3", "3", "14", "14", "14",
-                "15", "15", "15", "15", "15", "15", "15", "15", "15", "15");
+                "15", "15", "15", "15", "15", "15", "15", "15", "15", "15",
+                "16", "16", "16", "16", "16", "16");
         List<String> tonicas = List.of("Em", "Am/C", "Am/C", "Am/C", "Em", "Em", "Em",
-                "Em", "Em", "Em", "Em", "Em", "Em", "Em", "Em", "Em", "Em");
+                "Em", "Em", "Em", "Em", "Em", "Em", "Em", "Em", "Em", "Em",
+                "Em", "Em", "Em", "Em", "Em", "Em");
         List<String> referencias = List.of("",
                 "Frase bluesy, muito usada no rock clássico e heavy tradicional.",
                 "Frase estilo ZW (Zakk Wylde) no primeiro shape da penta de Am.", "",
-                "", "", "", "", "", "", "", "", "", "", "", "", "");
+                "", "", "", "", "", "", "", "", "", "", "", "", "",
+                "", "", "", "", "", "");
         for (int i = 0; i < padroes.size(); i++) {
             String padrao = padroes.get(i);
             ExtendedModelMap model = new ExtendedModelMap();
@@ -188,13 +192,15 @@ class EscalatorControllerTest {
             assertEquals(tonicas.get(i), model.getAttribute("tonicaSelecionada"), padrao);
             boolean grupoMenor = "5".equals(modos.get(i))
                     || "14".equals(modos.get(i))
-                    || "15".equals(modos.get(i));
+                    || "15".equals(modos.get(i))
+                    || "16".equals(modos.get(i));
             assertEquals(grupoMenor ? "Tônica (menor)" : "Tônica (menor/maior)",
                     model.getAttribute("rotuloTonica"), padrao);
             assertEquals(3, ((List<?>) model.getAttribute("licksPentaM7")).size());
             assertEquals(1, ((List<?>) model.getAttribute("licksMenorHarmonica")).size());
             assertEquals(3, ((List<?>) model.getAttribute("licksZakkWylde")).size());
             assertEquals(10, ((List<?>) model.getAttribute("licksBluesHotLicks")).size());
+            assertEquals(6, ((List<?>) model.getAttribute("licksHeavy80s")).size());
             assertNull(model.getAttribute("erro"), padrao);
             ResultadoEstudo resultado = (ResultadoEstudo) model.getAttribute("resultado");
             assertNotNull(resultado, padrao);
@@ -281,6 +287,33 @@ class EscalatorControllerTest {
         assertEquals(10, ((List<?>) model.getAttribute("licksBluesHotLicks")).size());
         assertEquals("15", model.getAttribute("modoSelecionado"));
         assertEquals("58", model.getAttribute("padraoSelecionado"));
+        assertNull(model.getAttribute("erro"));
+    }
+
+    @Test
+    void modo16SemPadraoValidoEntraNoPrimeiroLickDoGrupo() {
+        ExtendedModelMap model = new ExtendedModelMap();
+
+        controller.index("16", "Am/C", "1", "", true, model);
+
+        assertEquals("59", model.getAttribute("padraoSelecionado"));
+        assertEquals("16", model.getAttribute("modoSelecionado"));
+        assertEquals("Em", model.getAttribute("tonicaSelecionada"));
+        assertNull(model.getAttribute("erro"));
+        ResultadoEstudo resultado = (ResultadoEstudo) model.getAttribute("resultado");
+        assertNotNull(resultado);
+        assertEquals("Lick 1", resultado.titulo());
+        assertEquals("", resultado.referencia());
+    }
+
+    @Test
+    void controllerDisponibilizaGrupoHeavy80sNoTemplate() {
+        ExtendedModelMap model = new ExtendedModelMap();
+        controller.index("16", "Am/C", "64", "", false, model);
+
+        assertEquals(6, ((List<?>) model.getAttribute("licksHeavy80s")).size());
+        assertEquals("16", model.getAttribute("modoSelecionado"));
+        assertEquals("64", model.getAttribute("padraoSelecionado"));
         assertNull(model.getAttribute("erro"));
     }
 

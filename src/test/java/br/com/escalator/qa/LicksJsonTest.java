@@ -26,7 +26,8 @@ class LicksJsonTest {
     void jsonEhEspelhoFielDoCatalogo() throws Exception {
         for (String arquivo : List.of("tabs-kb/json/licks-penta-am-m7.json",
                 "tabs-kb/json/licks-zakk-wylde.json",
-                "tabs-kb/json/licks-blues-hot-licks.json")) {
+                "tabs-kb/json/licks-blues-hot-licks.json",
+                "tabs-kb/json/licks-heavy-80s.json")) {
             assertEquals(1, ler(arquivo).get("versao").asInt());
         }
         List<JsonNode> licks = lerTodosOsLicks();
@@ -132,10 +133,13 @@ class LicksJsonTest {
         assertEquals("5", convencao.get("modoMenorHarmonica").asText());
         assertEquals("14", convencao.get("modoZakkWylde").asText());
         assertEquals("15", convencao.get("modoBluesHotLicks").asText());
+        assertEquals("16", convencao.get("modoHeavy80s").asText());
         assertEquals("14", convencao.get("gruposDoDropdown")
                 .get("grupo-licks-zakk-wylde").asText());
         assertEquals("15", convencao.get("gruposDoDropdown")
                 .get("grupo-licks-blues-hot-licks").asText());
+        assertEquals("16", convencao.get("gruposDoDropdown")
+                .get("grupo-licks-heavy-80s").asText());
         for (GeradorDeLicks.Lick lick : GeradorDeLicks.listar()) {
             assertTrue(lick.titulo().matches("Lick (?:[1-9]|10)"), lick.id());
         }
@@ -262,7 +266,8 @@ class LicksJsonTest {
         List<JsonNode> todos = new java.util.ArrayList<>();
         for (String arquivo : List.of("tabs-kb/json/licks-penta-am-m7.json",
                 "tabs-kb/json/licks-zakk-wylde.json",
-                "tabs-kb/json/licks-blues-hot-licks.json")) {
+                "tabs-kb/json/licks-blues-hot-licks.json",
+                "tabs-kb/json/licks-heavy-80s.json")) {
             ler(arquivo).get("licks").forEach(todos::add);
         }
         return todos;
