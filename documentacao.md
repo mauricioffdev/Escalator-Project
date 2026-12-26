@@ -83,7 +83,7 @@ Os IDs legados continuam aceitos pelo parâmetro `lick` de URLs antigas; o valor
 * Grupo Zakk Wylde: modo `14`, padrões `46`–`48`, três licks com numeração própria. O espelho `licks-zakk-wylde.json` é separado. A tônica musical do grupo é E; as passagens fora da pentatônica de Am estão documentadas em `convencoes-licks.json`.
 * Grupo Blues Hot Licks: modo `15`, padrões `49`–`58`, dez licks com títulos `Lick 1` a `Lick 10`. O espelho `licks-blues-hot-licks.json` é separado. A tônica fixa é `Em/G` e os licks não transpõem.
 * Título na tablatura ASCII e no `\title` do AlphaTex é sempre `Lick N`, sequencial dentro do grupo (escala, Zakk Wylde ou Blues Hot Licks); escala e estilo são identificados pelo dropdown.
-* Velocidade: nenhuma marcação de BPM/tempo nas tabs ou na referência (`{tempo N}` e `♩ = N` são proibidos). A velocidade é controlada somente pelo player (`#playerTempo`).
+* Velocidade: nenhuma marcação de BPM/tempo nas tabs ou na referência (`{tempo N}` e `♩ = N` são proibidos). A velocidade é controlada somente pelo player (`#playerTempo`): dropdown de 40 a 200 BPM, padrão 100 BPM, aplicado via `api.playbackSpeed = bpm / 120` (120 BPM é o tempo base do AlphaTab quando o alphaTex não declara `\tempo`).
 * Referência textual: só é preenchida quando há dica de estilo ou execução (ex.: `frase bluesy estilo Zakk`, `lick estilo Dime`). Nunca registra proveniência (fonte, arquivo, faixa, compassos, página ou PDF); sem dica, fica vazia e o rótulo some na tela.
 
 #### 6. Validação automatizada

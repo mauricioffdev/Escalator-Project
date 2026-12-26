@@ -59,7 +59,7 @@
 
 - `src/main/resources/templates/index.html`: template Thymeleaf com formularios, braço de guitarra interativo e player AlphaTab. Pontos relevantes:
   - AlphaTab 1.8.4 carregado via ESM do CDN oficial, `useWorkers: false`, fonte no CDN e SoundFont local `/soundfonts/GeneralUser-GS.v2.0.3.sf3`;
-  - controles: Play/Pause, Parar, Metronomo, Loop, progresso, `#playerTempo` (50% a 150%, default 75%) e `#playerTimbre` (`27` = Clean, `29` = Overdrive, selecionado por default);
+  - controles: Play/Pause, Parar, Metronomo, Loop, progresso, `#playerTempo` (40 a 200 BPM, default 100 BPM, convertido em `api.playbackSpeed = bpm / 120`) e `#playerTimbre` (`27` = Clean, `29` = Overdrive, selecionado por default);
   - na troca de timbre, atualiza `playbackInfo.program` e todas as automations de instrumento (`type === 2`) do score antes de `api.loadMidiForScore()`. Isso evita que a automation congelada do primeiro beat (criada no parse de `\instrument 29`) reaplique o overdrive sobre o clean no tick 0;
   - a troca de timbre altera apenas o MIDI/timbre: notas, ritmos e shapes permanecem os mesmos;
   - remove o rodape "rendered by alphaTab" apos o render e esconde dinamicas (`hideDynamics = true`);
