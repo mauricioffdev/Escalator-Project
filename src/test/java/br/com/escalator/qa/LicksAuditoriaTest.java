@@ -49,6 +49,7 @@ class LicksAuditoriaTest {
         assertEquals(3, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_ZAKK_WYLDE).size());
         assertEquals(10, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_BLUES_HOT_LICKS).size());
         assertEquals(6, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_HEAVY_80S).size());
+        assertEquals(5, GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_ARPEJOS_EM).size());
         assertEquals(GeradorDeLicks.MODO_MENOR_HARMONICA,
                 GeradorDeLicks.buscar(GeradorDeLicks.LICK_FRIGIO_DOMINANTE).modo());
         for (String id : List.of(GeradorDeLicks.LICK_PENTA_BLUESY,
@@ -78,6 +79,15 @@ class LicksAuditoriaTest {
                 GeradorDeLicks.LICK_H80_3, GeradorDeLicks.LICK_H80_4,
                 GeradorDeLicks.LICK_H80_5, GeradorDeLicks.LICK_H80_6)) {
             assertEquals(GeradorDeLicks.MODO_HEAVY_80S, GeradorDeLicks.buscar(id).modo());
+            assertEquals("", GeradorDeLicks.buscar(id).referencia());
+            assertEquals("Em/G", GeradorDeLicks.buscar(id).tonica());
+            assertTrue(GeradorDeLicks.buscar(id).notasFormatadas().startsWith("[E,"),
+                    id + " deve exibir a tonica E no braco");
+        }
+        for (String id : List.of(GeradorDeLicks.LICK_ARPEJOS_EM_1, GeradorDeLicks.LICK_ARPEJOS_EM_2,
+                GeradorDeLicks.LICK_ARPEJOS_EM_3, GeradorDeLicks.LICK_ARPEJOS_EM_4,
+                GeradorDeLicks.LICK_ARPEJOS_EM_5)) {
+            assertEquals(GeradorDeLicks.MODO_ARPEJOS_EM, GeradorDeLicks.buscar(id).modo());
             assertEquals("", GeradorDeLicks.buscar(id).referencia());
             assertEquals("Em/G", GeradorDeLicks.buscar(id).tonica());
             assertTrue(GeradorDeLicks.buscar(id).notasFormatadas().startsWith("[E,"),
@@ -436,11 +446,41 @@ class LicksAuditoriaTest {
     }
 
     @Test
+    void efeitosDoGrupoArpejosEmSaoOsDoPdf() {
+        GeradorDeLicks.Lick a1 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_ARPEJOS_EM_1);
+        assertEquals(2, GeradorDeLicks.compassosDe(a1.id()).size());
+        assertTrue(a1.alphaTex().contains(":16 { tu 3 } 9.3 8.2 7.1 12.1{ h } 7.1 8.2"));
+        assertTrue(a1.alphaTex().contains(":8 { tu 3 } 7.5 |\n:1 7.5{ t v }"));
+
+        GeradorDeLicks.Lick a2 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_ARPEJOS_EM_2);
+        assertEquals(1, GeradorDeLicks.compassosDe(a2.id()).size());
+        assertTrue(a2.alphaTex().contains(":16 { tu 6 } 13.4 11.3{ h } 14.3 13.2 11.1 14.1"));
+        assertTrue(a2.alphaTex().contains(":4 17.2{ v }"));
+
+        GeradorDeLicks.Lick a3 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_ARPEJOS_EM_3);
+        assertEquals(2, GeradorDeLicks.compassosDe(a3.id()).size());
+        assertTrue(a3.alphaTex().contains("16.3{ sl } 12.3"));
+        assertTrue(a3.alphaTex().contains(":16 { tu 6 } 14.3 15.3 14.3 12.3 14.4 12.4"));
+        assertTrue(a3.alphaTex().contains(":4 9.3{ v }"));
+
+        GeradorDeLicks.Lick a4 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_ARPEJOS_EM_4);
+        assertEquals(2, GeradorDeLicks.compassosDe(a4.id()).size());
+        assertTrue(a4.alphaTex().contains("10.2{ h } 8.2 9.3 11.2{ h } 8.2"));
+        assertTrue(a4.alphaTex().contains(":8 { tu 3 } 9.4 8.4 7.4 :16 4.4 5.5 7.6 6.6 :2 7.6{ v }"));
+
+        GeradorDeLicks.Lick a5 = GeradorDeLicks.buscar(GeradorDeLicks.LICK_ARPEJOS_EM_5);
+        assertEquals(4, GeradorDeLicks.compassosDe(a5.id()).size());
+        assertTrue(a5.alphaTex().contains(":32 12.2{ h } 13.2{ h } :16 12.2"));
+        assertTrue(a5.alphaTex().contains("12.6 15.6 14.5 14.4 12.3 12.2 12.1 15.1 19.1"));
+        assertTrue(a5.alphaTex().contains(":1 12.6{ v }"));
+    }
+
+    @Test
     void valoresDoDropdownSaoUnicosENaoColidemComPadroesExistentes() {
         List<String> valores = GeradorDeLicks.listar().stream()
                 .map(GeradorDeLicks.Lick::padraoOpcao)
                 .toList();
-        assertEquals(23, valores.stream().distinct().count());
+        assertEquals(28, valores.stream().distinct().count());
 
         Set<String> existentes = new HashSet<>();
         Arrays.stream(br.com.escalator.service.ModoMaior.values())

@@ -9,6 +9,21 @@
   "modoZakkWylde": "14",
   "modoBluesHotLicks": "15",
   "modoHeavy80s": "16",
+  "modoArpejosEm": "17",
+  "grupoArpejosEm": {
+    "id": "arpejos-em",
+    "modo": "17",
+    "padroes": [65, 66, 67, 68, 69],
+    "tonica": "Em/G",
+    "numeracao": "Lick 1 a Lick 5, na ordem da transcrição",
+    "estrutura": {
+      "arpejos-em-lick-1": "2 compassos: subida em semicolcheias, quatro tercinas com pull-off E(12)-E(7) e A(7) ligado para semibreve com vibrato",
+      "arpejos-em-lick-2": "1 compasso: três sextinas de semicolcheias (arpejo diminuto em D# e Em) fechando em B(17) semínima com vibrato",
+      "arpejos-em-lick-3": "2 compassos: doze colcheias de tercina descendo com slide G(16)-G(12), sextina cromática, semicolcheias e G(9) com vibrato",
+      "arpejos-em-lick-4": "2 compassos: semicolcheias com pull-offs B(10)-8 e B(11)-8, tercina cromática D(9-8-7), semicolcheias até E(6) e E(7) mínima com vibrato",
+      "arpejos-em-lick-5": "4 compassos: mordente de fusas B(12)h13p12, descida cromática em semicolcheias, arpejo de Em em três oitavas e E(12) inteira com vibrato"
+    }
+  },
   "grupoHeavy80s": {
     "id": "heavy-80s",
     "modo": "16",
@@ -60,7 +75,8 @@
     "grupo-licks-menor-harmonica": "5",
     "grupo-licks-zakk-wylde": "14",
     "grupo-licks-blues-hot-licks": "15",
-    "grupo-licks-heavy-80s": "16"
+    "grupo-licks-heavy-80s": "16",
+    "grupo-licks-arpejos-em": "17"
   },
   "regras": [
     "Cada escala mostra somente os seus licks; nenhum lick aparece em escala diferente.",
@@ -72,6 +88,7 @@
     "O grupo Zakk Wylde é separado das escalas: modo 14, valores 46 a 48 e títulos Lick 1 a Lick 3 dentro do grupo.",
     "O grupo Blues Hot Licks aparece logo abaixo do Zakk Wylde: modo 15, valores 49 a 58 e títulos Lick 1 a Lick 10. A tônica é fixa em Em/G e o lick não transpõe: ao selecionar, o dropdown exibe o tom real (Em) e continua desabilitado.",
     "O grupo Heavy 80s aparece logo abaixo do Blues Hot Licks: modo 16, valores 59 a 64 e títulos Lick 1 a Lick 6. A tônica é fixa em Em/G e o lick não transpõe: ao selecionar, o dropdown exibe o tom real (Em) e continua desabilitado.",
+    "O grupo Arpejos em Em aparece logo abaixo do Heavy 80s: modo 17, valores 65 a 69 e títulos Lick 1 a Lick 5. A tônica é fixa em Em/G e o lick não transpõe: ao selecionar, o dropdown exibe o tom real (Em) e continua desabilitado.",
     "Ligaduras ascendentes e descendentes são preservadas: h no ASCII e { h } no alphaTex; slide usa s e { sl }. A origem da ligadura é L no ASCII; o destino usa a propriedade t no alphaTex (isTieDestination do alphaTab 1.8.4), que infere a origem pela nota anterior na mesma corda. O prefixo '-' é proibido: -14.4 é lido como casa negativa.",
     "O alphaTex 1.8.4 aceita só um bloco de propriedades por nota: { t h } é válido, mas {t}{h} falha com AT205 (Unrecognized property 'h'). Por isso o emissor junta todas as propriedades da nota num único bloco, separadas por espaço.",
     "As figuras do Lick 1 do grupo Zakk Wylde vêm da notação: quarter na bend de abertura, colcheias nas notas isoladas, tercina de semicolcheias no 12h15h12, 12 colcheias de tercina no sistema 2 e quarter/eighth/eighth/half no sistema 3. A quiáltera é registrada por golpe no JSON e emitida como :16 { tu 3 } ou :8 { tu 3 } no alphaTex.",

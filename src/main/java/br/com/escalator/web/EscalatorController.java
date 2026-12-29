@@ -81,7 +81,8 @@ public class EscalatorController {
                 || ModoMenorMelodica.MODO_OPCAO.equals(modoEfetivo)
                 || GeradorDeLicks.MODO_ZAKK_WYLDE.equals(modoEfetivo)
                 || GeradorDeLicks.MODO_BLUES_HOT_LICKS.equals(modoEfetivo)
-                || GeradorDeLicks.MODO_HEAVY_80S.equals(modoEfetivo);
+                || GeradorDeLicks.MODO_HEAVY_80S.equals(modoEfetivo)
+                || GeradorDeLicks.MODO_ARPEJOS_EM.equals(modoEfetivo);
         List<TonicaOpcao> tonicas = TONICAS.stream()
                 .map(par -> {
                     String[] partes = par.split("/");
@@ -116,6 +117,8 @@ public class EscalatorController {
                 GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_BLUES_HOT_LICKS));
         model.addAttribute("licksHeavy80s",
                 GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_HEAVY_80S));
+        model.addAttribute("licksArpejosEm",
+                GeradorDeLicks.listarPorModo(GeradorDeLicks.MODO_ARPEJOS_EM));
         model.addAttribute("lickSelecionado", lickEscolhido == null ? "" : lickEscolhido.id());
 
         if (gerar && lickLegadoInvalido) {
@@ -185,6 +188,11 @@ public class EscalatorController {
         // na URL, entra no primeiro lick do grupo.
         if (GeradorDeLicks.MODO_HEAVY_80S.equals(modo)) {
             return GeradorDeLicks.PADRAO_H80_1;
+        }
+        // O grupo Arpejos em Em também não é escala de estudo: sem um lick
+        // válido na URL, entra no primeiro lick do grupo.
+        if (GeradorDeLicks.MODO_ARPEJOS_EM.equals(modo)) {
+            return GeradorDeLicks.PADRAO_ARPEJOS_EM_1;
         }
         if ("5".equals(modo)
                 && !"1".equals(padrao)

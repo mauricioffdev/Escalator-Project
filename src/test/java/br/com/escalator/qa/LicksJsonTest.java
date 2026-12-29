@@ -27,7 +27,8 @@ class LicksJsonTest {
         for (String arquivo : List.of("tabs-kb/json/licks-penta-am-m7.json",
                 "tabs-kb/json/licks-zakk-wylde.json",
                 "tabs-kb/json/licks-blues-hot-licks.json",
-                "tabs-kb/json/licks-heavy-80s.json")) {
+                "tabs-kb/json/licks-heavy-80s.json",
+                "tabs-kb/json/licks-arpejos-em.json")) {
             assertEquals(1, ler(arquivo).get("versao").asInt());
         }
         List<JsonNode> licks = lerTodosOsLicks();
@@ -134,12 +135,15 @@ class LicksJsonTest {
         assertEquals("14", convencao.get("modoZakkWylde").asText());
         assertEquals("15", convencao.get("modoBluesHotLicks").asText());
         assertEquals("16", convencao.get("modoHeavy80s").asText());
+        assertEquals("17", convencao.get("modoArpejosEm").asText());
         assertEquals("14", convencao.get("gruposDoDropdown")
                 .get("grupo-licks-zakk-wylde").asText());
         assertEquals("15", convencao.get("gruposDoDropdown")
                 .get("grupo-licks-blues-hot-licks").asText());
         assertEquals("16", convencao.get("gruposDoDropdown")
                 .get("grupo-licks-heavy-80s").asText());
+        assertEquals("17", convencao.get("gruposDoDropdown")
+                .get("grupo-licks-arpejos-em").asText());
         for (GeradorDeLicks.Lick lick : GeradorDeLicks.listar()) {
             assertTrue(lick.titulo().matches("Lick (?:[1-9]|10)"), lick.id());
         }
@@ -267,7 +271,8 @@ class LicksJsonTest {
         for (String arquivo : List.of("tabs-kb/json/licks-penta-am-m7.json",
                 "tabs-kb/json/licks-zakk-wylde.json",
                 "tabs-kb/json/licks-blues-hot-licks.json",
-                "tabs-kb/json/licks-heavy-80s.json")) {
+                "tabs-kb/json/licks-heavy-80s.json",
+                "tabs-kb/json/licks-arpejos-em.json")) {
             ler(arquivo).get("licks").forEach(todos::add);
         }
         return todos;

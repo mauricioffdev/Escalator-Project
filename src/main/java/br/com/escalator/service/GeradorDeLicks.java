@@ -44,6 +44,11 @@ public final class GeradorDeLicks {
     public static final String LICK_H80_4 = "heavy-80s-lick-4";
     public static final String LICK_H80_5 = "heavy-80s-lick-5";
     public static final String LICK_H80_6 = "heavy-80s-lick-6";
+    public static final String LICK_ARPEJOS_EM_1 = "arpejos-em-lick-1";
+    public static final String LICK_ARPEJOS_EM_2 = "arpejos-em-lick-2";
+    public static final String LICK_ARPEJOS_EM_3 = "arpejos-em-lick-3";
+    public static final String LICK_ARPEJOS_EM_4 = "arpejos-em-lick-4";
+    public static final String LICK_ARPEJOS_EM_5 = "arpejos-em-lick-5";
 
     /** Valores do seletor Padrão (depois dos 41 padrões já existentes). */
     public static final String PADRAO_FRIGIO_DOMINANTE = "42";
@@ -69,6 +74,11 @@ public final class GeradorDeLicks {
     public static final String PADRAO_H80_4 = "62";
     public static final String PADRAO_H80_5 = "63";
     public static final String PADRAO_H80_6 = "64";
+    public static final String PADRAO_ARPEJOS_EM_1 = "65";
+    public static final String PADRAO_ARPEJOS_EM_2 = "66";
+    public static final String PADRAO_ARPEJOS_EM_3 = "67";
+    public static final String PADRAO_ARPEJOS_EM_4 = "68";
+    public static final String PADRAO_ARPEJOS_EM_5 = "69";
 
     /** Modos de estudo que possuem licks (valor do seletor {@code modo}). */
     public static final String MODO_PENTA_M7 = "3";
@@ -79,6 +89,8 @@ public final class GeradorDeLicks {
     public static final String MODO_BLUES_HOT_LICKS = "15";
     /** Modo exclusivo do grupo Heavy 80s: não é escala de estudo. */
     public static final String MODO_HEAVY_80S = "16";
+    /** Modo exclusivo do grupo Arpejos em Em: não é escala de estudo. */
+    public static final String MODO_ARPEJOS_EM = "17";
 
     private static final String TITULO_LICK_1 = "Lick 1";
     private static final String TITULO_LICK_2 = "Lick 2";
@@ -581,6 +593,109 @@ public final class GeradorDeLicks {
     /** Classes usadas no grupo Heavy 80s: Em com blue note e passagens cromáticas. */
     private static final String NOTAS_HEAVY_80S = "[E, F#, G, A, A#, B, C, D]";
 
+    // ---------------------------------------------------------------------
+    // Frases em Em usando arpejos - cinco licks lidos da tablatura e partitura
+    // ---------------------------------------------------------------------
+
+    /**
+     * Lick 1: dois compassos. Sobe em Em pela 5ª/4ª/3ª/2ª cordas em
+     * semicolcheias, encadeia quatro tercinas (com pull-off E12-E7) e liga A7
+     * para o compasso 2 (semibreve com vibrato).
+     */
+    private static final List<Compasso> COMPASSOS_ARPEJOS_EM_1 = List.of(
+            new Compasso(1, ":16", null, List.of(
+                    g(1, n(5, 7)), g(1, n(5, 9)), g(1, n(5, 10)), g(1, n(4, 9)),
+                    g(1, n(3, 9)), g(1, n(2, 7)), g(2, n(2, 8)),
+                    t16(n(3, 9)), t16(n(2, 8)), t16(n(1, 7)),
+                    t16(pull(1, 12)), t16(n(1, 7)), t16(n(2, 8)),
+                    t16(n(3, 9)), t16(n(3, 7)), t16(n(4, 9)),
+                    t16(n(5, 10)), t3(tie(5, 7)))),
+            new Compasso(2, ":16", null, List.of(
+                    g(16, destinoTie(vibrato(n(5, 7))))))
+    );
+
+    /**
+     * Lick 2: um compasso. Três sextinas de semicolcheias combinando arpejo
+     * diminuto em D# (D13, G11h14, B13, E11, E14) e arpejo de Em até E19-15;
+     * fecha em B17 (semínima com vibrato).
+     */
+    private static final List<Compasso> COMPASSOS_ARPEJOS_EM_2 = List.of(
+            new Compasso(1, ":16", null, List.of(
+                    s6(n(4, 13)), s6(hammer(3, 11)), s6(n(3, 14)),
+                    s6(n(2, 13)), s6(n(1, 11)), s6(n(1, 14)),
+                    s6(pull(1, 15)), s6(n(1, 12)), s6(n(2, 12)),
+                    s6(n(3, 12)), s6(n(2, 12)), s6(n(1, 12)),
+                    s6(n(1, 15)), s6(pull(1, 19)), s6(n(1, 15)),
+                    s6(n(2, 17)), s6(n(3, 16)), s6(n(2, 19)),
+                    g(4, vibrato(n(2, 17)))))
+    );
+
+    /**
+     * Lick 3: dois compassos. O primeiro desce em doze colcheias de tercina
+     * sobre arpejo de Em com slide G16-G12; o segundo abre com sextina
+     * cromática (G14-15-14-12, D14-12), desce em semicolcheias e fecha em G9
+     * com vibrato.
+     */
+    private static final List<Compasso> COMPASSOS_ARPEJOS_EM_3 = List.of(
+            new Compasso(1, ":8", "3", List.of(
+                    t(n(1, 19)), t(n(1, 15)), t(n(2, 17)),
+                    t(n(1, 15)), t(n(2, 17)), t(n(3, 16)),
+                    t(n(2, 17)), t(n(3, 16)), t(n(4, 17)),
+                    t(n(3, 17)), t(slide(3, 16)), t(n(3, 12)))),
+            new Compasso(2, ":16", null, List.of(
+                    s6(n(3, 14)), s6(n(3, 15)), s6(n(3, 14)),
+                    s6(n(3, 12)), s6(n(4, 14)), s6(n(4, 12)),
+                    g(1, n(2, 15)), g(1, n(2, 12)), g(1, n(3, 12)), g(1, n(4, 14)),
+                    g(1, n(2, 12)), g(1, n(2, 8)), g(1, n(3, 9)), g(1, n(3, 8)),
+                    g(4, vibrato(n(3, 9)))))
+    );
+
+    /**
+     * Lick 4: dois compassos. O primeiro alterna G9 com pull-offs em B10-8 e
+     * B11-8 e desce por Em até G7; o segundo faz tercina cromática D9-8-7,
+     * desce em semicolcheias até E6 e resolve em E7 (mínima com vibrato).
+     */
+    private static final List<Compasso> COMPASSOS_ARPEJOS_EM_4 = List.of(
+            new Compasso(1, ":16", null, List.of(
+                    g(1, n(3, 9)), g(1, n(2, 8)), g(1, n(3, 9)), g(1, pull(2, 10)),
+                    g(1, n(2, 8)), g(1, n(3, 9)), g(1, pull(2, 11)), g(1, n(2, 8)),
+                    g(1, n(1, 10)), g(1, n(1, 7)), g(1, n(2, 8)), g(1, n(3, 9)),
+                    g(1, n(2, 8)), g(1, n(2, 7)), g(1, n(3, 9)), g(1, n(3, 7)))),
+            new Compasso(2, ":16", null, List.of(
+                    t3(n(4, 9)), t3(n(4, 8)), t3(n(4, 7)),
+                    g(1, n(4, 4)), g(1, n(5, 5)), g(1, n(6, 7)), g(1, n(6, 6)),
+                    g(8, vibrato(n(6, 7)))))
+    );
+
+    /**
+     * Lick 5: quatro compassos. Sobe pela 4ª/5ª/3ª/2ª cordas com mordente de
+     * fusas B12h13p12, desce cromaticamente até E13, executa arpejo de Em em
+     * três oitavas (E12 até E19 e volta) e fecha em E12 (semibreve com vibrato).
+     */
+    private static final List<Compasso> COMPASSOS_ARPEJOS_EM_5 = List.of(
+            new Compasso(1, ":16", null, List.of(
+                    g(1, n(4, 7)), g(1, n(4, 8)), g(1, n(4, 7)), g(1, n(4, 5)),
+                    g(1, n(5, 7)), g(1, n(5, 5)), g(1, n(5, 7)), g(1, n(4, 5)),
+                    g(1, n(4, 9)), g(1, n(4, 7)), g(1, n(4, 9)), g(1, n(4, 12)),
+                    g(1, n(3, 9)), g(1, n(3, 12)),
+                    g(0.5, hammer(2, 12)), g(0.5, pull(2, 13)), g(1, n(2, 12)))),
+            new Compasso(2, ":16", null, List.of(
+                    g(1, n(3, 15)), g(1, n(2, 12)), g(1, n(3, 15)), g(1, n(3, 14)),
+                    g(1, n(3, 12)), g(1, n(4, 14)), g(1, n(4, 12)), g(1, n(3, 12)),
+                    g(1, n(4, 14)), g(1, n(4, 12)), g(1, n(5, 14)), g(1, n(5, 13)),
+                    g(1, n(5, 12)), g(1, n(6, 15)), g(1, n(6, 14)), g(1, n(6, 13)))),
+            new Compasso(3, ":16", null, List.of(
+                    g(1, n(6, 12)), g(1, n(6, 15)), g(1, n(5, 14)), g(1, n(4, 14)),
+                    g(1, n(3, 12)), g(1, n(2, 12)), g(1, n(1, 12)), g(1, n(1, 15)),
+                    g(1, n(1, 19)), g(1, n(1, 15)), g(1, n(2, 17)), g(1, n(3, 16)),
+                    g(1, n(4, 17)), g(1, n(5, 19)), g(1, n(5, 14)), g(1, n(6, 15)))),
+            new Compasso(4, ":16", null, List.of(
+                    g(16, vibrato(n(6, 12)))))
+    );
+
+    /** Classes usadas no grupo Arpejos em Em: Em com passagens cromáticas e diminutas. */
+    private static final String NOTAS_ARPEJOS_EM = "[E, F#, G, A, A#, B, C, D]";
+
     /** Classes tocadas nos três licks: pentatônica de Em mais A#, com tônica E. */
     private static final String NOTAS_ZAKK_WYLDE = "[E, F#, G, A, A#, B, D]";
 
@@ -789,12 +904,58 @@ public final class GeradorDeLicks {
             "", "Em/G"
     );
 
+    private static final Lick ARPEJOS_EM_1 = new Lick(
+            LICK_ARPEJOS_EM_1, PADRAO_ARPEJOS_EM_1, MODO_ARPEJOS_EM,
+            TITULO_LICK_1, NOTAS_ARPEJOS_EM,
+            "Lick 1 - Arpejos (Em)",
+            construirTablaturaPenta(COMPASSOS_ARPEJOS_EM_1),
+            construirAlphaTexPenta(TITULO_LICK_1, COMPASSOS_ARPEJOS_EM_1),
+            "", "Em/G"
+    );
+
+    private static final Lick ARPEJOS_EM_2 = new Lick(
+            LICK_ARPEJOS_EM_2, PADRAO_ARPEJOS_EM_2, MODO_ARPEJOS_EM,
+            TITULO_LICK_2, NOTAS_ARPEJOS_EM,
+            "Lick 2 - Arpejos (Em)",
+            construirTablaturaPenta(COMPASSOS_ARPEJOS_EM_2),
+            construirAlphaTexPenta(TITULO_LICK_2, COMPASSOS_ARPEJOS_EM_2),
+            "", "Em/G"
+    );
+
+    private static final Lick ARPEJOS_EM_3 = new Lick(
+            LICK_ARPEJOS_EM_3, PADRAO_ARPEJOS_EM_3, MODO_ARPEJOS_EM,
+            TITULO_LICK_3, NOTAS_ARPEJOS_EM,
+            "Lick 3 - Arpejos (Em)",
+            construirTablaturaPenta(COMPASSOS_ARPEJOS_EM_3),
+            construirAlphaTexPenta(TITULO_LICK_3, COMPASSOS_ARPEJOS_EM_3),
+            "", "Em/G"
+    );
+
+    private static final Lick ARPEJOS_EM_4 = new Lick(
+            LICK_ARPEJOS_EM_4, PADRAO_ARPEJOS_EM_4, MODO_ARPEJOS_EM,
+            TITULO_LICK_4, NOTAS_ARPEJOS_EM,
+            "Lick 4 - Arpejos (Em)",
+            construirTablaturaPenta(COMPASSOS_ARPEJOS_EM_4),
+            construirAlphaTexPenta(TITULO_LICK_4, COMPASSOS_ARPEJOS_EM_4),
+            "", "Em/G"
+    );
+
+    private static final Lick ARPEJOS_EM_5 = new Lick(
+            LICK_ARPEJOS_EM_5, PADRAO_ARPEJOS_EM_5, MODO_ARPEJOS_EM,
+            TITULO_LICK_5, NOTAS_ARPEJOS_EM,
+            "Lick 5 - Arpejos (Em)",
+            construirTablaturaPenta(COMPASSOS_ARPEJOS_EM_5),
+            construirAlphaTexPenta(TITULO_LICK_5, COMPASSOS_ARPEJOS_EM_5),
+            "", "Em/G"
+    );
+
     private static final List<Lick> LICKS = List.of(
             FRIGIO_DOMINANTE, PENTA_BLUESY, PENTA_ZW, PENTA_03,
             ZW_1, ZW_2, ZW_3,
             BHL_1, BHL_2, BHL_3, BHL_4, BHL_5,
             BHL_6, BHL_7, BHL_8, BHL_9, BHL_10,
-            H80_1, H80_2, H80_3, H80_4, H80_5, H80_6
+            H80_1, H80_2, H80_3, H80_4, H80_5, H80_6,
+            ARPEJOS_EM_1, ARPEJOS_EM_2, ARPEJOS_EM_3, ARPEJOS_EM_4, ARPEJOS_EM_5
     );
 
     private static final Map<String, Lick> POR_ID = Map.ofEntries(
@@ -820,7 +981,12 @@ public final class GeradorDeLicks {
             Map.entry(LICK_H80_3, H80_3),
             Map.entry(LICK_H80_4, H80_4),
             Map.entry(LICK_H80_5, H80_5),
-            Map.entry(LICK_H80_6, H80_6)
+            Map.entry(LICK_H80_6, H80_6),
+            Map.entry(LICK_ARPEJOS_EM_1, ARPEJOS_EM_1),
+            Map.entry(LICK_ARPEJOS_EM_2, ARPEJOS_EM_2),
+            Map.entry(LICK_ARPEJOS_EM_3, ARPEJOS_EM_3),
+            Map.entry(LICK_ARPEJOS_EM_4, ARPEJOS_EM_4),
+            Map.entry(LICK_ARPEJOS_EM_5, ARPEJOS_EM_5)
     );
 
     private static final Map<String, Lick> POR_PADRAO = Map.ofEntries(
@@ -846,7 +1012,12 @@ public final class GeradorDeLicks {
             Map.entry(PADRAO_H80_3, H80_3),
             Map.entry(PADRAO_H80_4, H80_4),
             Map.entry(PADRAO_H80_5, H80_5),
-            Map.entry(PADRAO_H80_6, H80_6)
+            Map.entry(PADRAO_H80_6, H80_6),
+            Map.entry(PADRAO_ARPEJOS_EM_1, ARPEJOS_EM_1),
+            Map.entry(PADRAO_ARPEJOS_EM_2, ARPEJOS_EM_2),
+            Map.entry(PADRAO_ARPEJOS_EM_3, ARPEJOS_EM_3),
+            Map.entry(PADRAO_ARPEJOS_EM_4, ARPEJOS_EM_4),
+            Map.entry(PADRAO_ARPEJOS_EM_5, ARPEJOS_EM_5)
     );
 
     private GeradorDeLicks() {
@@ -951,6 +1122,11 @@ public final class GeradorDeLicks {
             case LICK_H80_4 -> COMPASSOS_H80_4;
             case LICK_H80_5 -> COMPASSOS_H80_5;
             case LICK_H80_6 -> COMPASSOS_H80_6;
+            case LICK_ARPEJOS_EM_1 -> COMPASSOS_ARPEJOS_EM_1;
+            case LICK_ARPEJOS_EM_2 -> COMPASSOS_ARPEJOS_EM_2;
+            case LICK_ARPEJOS_EM_3 -> COMPASSOS_ARPEJOS_EM_3;
+            case LICK_ARPEJOS_EM_4 -> COMPASSOS_ARPEJOS_EM_4;
+            case LICK_ARPEJOS_EM_5 -> COMPASSOS_ARPEJOS_EM_5;
             default -> throw new IllegalArgumentException("Lick desconhecido: " + lickId);
         };
         return compassos.stream()
@@ -1101,6 +1277,11 @@ public final class GeradorDeLicks {
     /** Semicolcheia de tercina: 3 notas ocupam 2 semicolcheias (2/3 cada uma). */
     private static Golpe t16(NotaEvento... notas) {
         return new Golpe(List.of(notas), 2.0 / 3.0, "3");
+    }
+
+    /** Semicolcheia de sextina: 6 notas ocupam 4 semicolcheias (4/6 cada uma). */
+    private static Golpe s6(NotaEvento... notas) {
+        return new Golpe(List.of(notas), 4.0 / 6.0, "6");
     }
 
     /** Marca nota/golpe entre parênteses na renderização AlphaTab. */
@@ -1291,8 +1472,13 @@ public final class GeradorDeLicks {
         if (Math.abs(unidades - 2.0) < 0.0001 || Math.abs(unidades - 4.0 / 3.0) < 0.0001) {
             return ":8";
         }
-        if (Math.abs(unidades - 1.0) < 0.0001 || Math.abs(unidades - 2.0 / 3.0) < 0.0001) {
+        if (Math.abs(unidades - 1.0) < 0.0001
+                || Math.abs(unidades - 2.0 / 3.0) < 0.0001
+                || Math.abs(unidades - 4.0 / 6.0) < 0.0001) {
             return ":16";
+        }
+        if (Math.abs(unidades - 0.5) < 0.0001) {
+            return ":32";
         }
         throw new IllegalArgumentException("Duracao nao suportada no alphaTex: " + unidades);
     }

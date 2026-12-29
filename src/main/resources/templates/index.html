@@ -196,6 +196,7 @@
                             <option value="14" th:selected="${modoSelecionado == '14'}">Zakk Wylde (licks)</option>
                             <option value="15" th:selected="${modoSelecionado == '15'}">Blues Hot Licks</option>
                             <option value="16" th:selected="${modoSelecionado == '16'}">Licks Heavy 80s</option>
+                            <option value="17" th:selected="${modoSelecionado == '17'}">Licks com Arpejos (Em)</option>
                         </select>
                     </div>
 
@@ -279,6 +280,13 @@
                             </optgroup>
                             <optgroup id="grupo-licks-heavy-80s" label="Licks - Heavy 80s">
                                 <option th:each="lick : ${licksHeavy80s}"
+                                        th:value="${lick.padraoOpcao}"
+                                        th:text="${lick.titulo}"
+                                        th:attr="data-tonica=${lick.tonica}"
+                                        th:selected="${padraoSelecionado == lick.padraoOpcao}"></option>
+                            </optgroup>
+                            <optgroup id="grupo-licks-arpejos-em" label="Licks - Arpejos (Em)">
+                                <option th:each="lick : ${licksArpejosEm}"
                                         th:value="${lick.padraoOpcao}"
                                         th:text="${lick.titulo}"
                                         th:attr="data-tonica=${lick.tonica}"
@@ -708,7 +716,8 @@
             licksMenorHarmonica: document.getElementById("grupo-licks-menor-harmonica"),
             licksZakkWylde: document.getElementById("grupo-licks-zakk-wylde"),
             licksBluesHotLicks: document.getElementById("grupo-licks-blues-hot-licks"),
-            licksHeavy80s: document.getElementById("grupo-licks-heavy-80s")
+            licksHeavy80s: document.getElementById("grupo-licks-heavy-80s"),
+            licksArpejosEm: document.getElementById("grupo-licks-arpejos-em")
         };
         if (!Object.values(grupos).some(Boolean)) {
             return;
@@ -727,6 +736,7 @@
         const zakkWylde = modo === "14";
         const bluesHotLicks = modo === "15";
         const heavy80s = modo === "16";
+        const arpejosEm = modo === "17";
 
         const visiveis = {
             pentatonica,
@@ -740,7 +750,8 @@
             licksMenorHarmonica: menorHarmonica,
             licksZakkWylde: zakkWylde,
             licksBluesHotLicks: bluesHotLicks,
-            licksHeavy80s: heavy80s
+            licksHeavy80s: heavy80s,
+            licksArpejosEm: arpejosEm
         };
         Object.entries(grupos).forEach(([chave, grupo]) => {
             if (!grupo) {
@@ -773,6 +784,7 @@
             selectPadrao.value = zakkWylde ? "46"
                 : bluesHotLicks ? "49"
                 : heavy80s ? "59"
+                : arpejosEm ? "65"
                 : menorHarmonica ? "16"
                 : menorMelodica ? "35"
                 : pentatonicaM7 ? "23"
@@ -793,7 +805,8 @@
         }
 
         const modoLick = selectModo
-            && (selectModo.value === "14" || selectModo.value === "15" || selectModo.value === "16");
+            && (selectModo.value === "14" || selectModo.value === "15"
+                || selectModo.value === "16" || selectModo.value === "17");
         const visivel = !modoLick && !lickAtivo();
         let precisaFallback = false;
 
